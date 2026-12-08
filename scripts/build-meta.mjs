@@ -24,7 +24,7 @@ const posts = SEOK.posts; // 최신이 맨 위
 /* ── feed.xml ── */
 const items = posts
   .map((p) => {
-    const url = `${SITE}/posts/${p.slug}.html`;
+    const url = `${SITE}/posts/${p.slug}`;
     return `    <item>
       <title>${esc(p.title)}</title>
       <link>${url}</link>
@@ -56,7 +56,7 @@ ${items}
 /* ── sitemap.xml ── */
 const urls = [`  <url><loc>${SITE}/</loc><lastmod>${posts[0].date.replace(/\./g, "-")}</lastmod></url>`].concat(
   posts.map(
-    (p) => `  <url><loc>${SITE}/posts/${p.slug}.html</loc><lastmod>${p.date.replace(/\./g, "-")}</lastmod></url>`
+    (p) => `  <url><loc>${SITE}/posts/${p.slug}</loc><lastmod>${p.date.replace(/\./g, "-")}</lastmod></url>`
   )
 );
 writeFileSync(
@@ -101,7 +101,7 @@ const withFontLinks = (html) =>
    카드는 python3 scripts/render-social.py 로 만든다 */
 const SOCIAL_RE = /^[ \t]*<meta (?:property="(?:og|article):[^"]*"|name="twitter:[^"]*")[^>]*\/>\n/gm;
 const socialTags = (p) => {
-  const url = `${SITE}/posts/${p.slug}.html`;
+  const url = `${SITE}/posts/${p.slug}`;
   const img = `${SITE}/assets/social/${p.slug}.jpg`;
   return [
     `<meta property="og:type" content="article" />`,

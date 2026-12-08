@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="DFT 이론 [3] — GGA는 왜 전압을 1 V씩 틀리는가: +U 보정의 논리" />
     <meta property="og:description" content="표준 DFT의 전압 오차는 잡음이 아니라 한 방향의 계통 편향입니다. 국재화된 d 전자를 차별하는 오차의 정체, O₂ 분자의 별도 오차, 그리고 U=3.9 eV라는 숫자의 출처까지. Wang–Maxisch–Ceder (PRB 2006)를 공부하며 정리한 노트." />
-    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-theory-3.html" />
+    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-theory-3" />
     <meta property="og:image" content="https://blog.seoklabs.com/assets/social/dft-theory-3.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -69,7 +69,7 @@
 
           <h2>첫째 오차, 자기상호작용(SIE)</h2>
           <p>
-            <a href="dft-explained.html">이론 [1]</a>에서 다뤘듯이, DFT의 근사 범함수에는 전자가 자기 자신과 상호작용하는 가짜 반발(self-interaction error)이 남아 있습니다. 문제는 이 오차가 전자마다 <em>똑같지 않다</em>는 겁니다. 퍼져 있는 전자에서는 작고, <strong>좁은 공간에 갇힌 전자(전이금속 d)에서는 큽니다.</strong> 그래서 GGA는 전자가 국재화된 상태를 실제보다 불리하게 계산하고, 전자를 실제보다 퍼뜨리는 쪽으로 답을 냅니다.
+            <a href="dft-explained">이론 [1]</a>에서 다뤘듯이, DFT의 근사 범함수에는 전자가 자기 자신과 상호작용하는 가짜 반발(self-interaction error)이 남아 있습니다. 문제는 이 오차가 전자마다 <em>똑같지 않다</em>는 겁니다. 퍼져 있는 전자에서는 작고, <strong>좁은 공간에 갇힌 전자(전이금속 d)에서는 큽니다.</strong> 그래서 GGA는 전자가 국재화된 상태를 실제보다 불리하게 계산하고, 전자를 실제보다 퍼뜨리는 쪽으로 답을 냅니다.
           </p>
           <p>
             이걸 산화 반응에 대입하면 오차의 <em>방향</em>이 설명됩니다. 산화가 진행될수록 금속의 d 전자 수가 줄고 남은 전자는 더 국재화되는데, GGA는 이 상태를 실제보다 불리하게 봅니다. 그래서 산화로 얻는 에너지 이득(산화 엔탈피의 크기)이 <strong>늘 작게 계산</strong>되고, 전압은 바로 이 에너지 차이에서 나오니 항상 낮은 쪽으로 틀립니다. 오차가 한 방향인 이유가 이것입니다.
@@ -82,7 +82,7 @@
 
           <h2>U라는 페널티의 작동 원리</h2>
           <p>
-            DFT+U는 d 오비탈에만 규칙을 하나 더합니다. 쉽게 말하면 <strong>"d 오비탈은 어중간하게 차 있지 말고, 확실히 차 있거나(1) 확실히 비어 있어라(0)"</strong>입니다. 수식으로는 점유수가 0이나 1에서 벗어난 만큼 에너지 벌점을 주는 항을 더하는 것이고, 벌점의 세기가 U(정확히는 U_eff = U − J, VASP의 Dudarev 방식)입니다. 이 벌점이 SIE 때문에 생긴, 전자가 퍼지는 쪽을 선호하는 경향을 상쇄해서 전자를 국재화된 정수 점유 쪽으로 돌려놓습니다. 그러면 Mn³⁺과 Mn⁴⁺가 더 뚜렷하게 구분되고, <a href="dft-theory-2.html">이론 [2]</a>에서 쓴 "자기모멘트로 산화수 읽기"도 더 깔끔해집니다.
+            DFT+U는 d 오비탈에만 규칙을 하나 더합니다. 쉽게 말하면 <strong>"d 오비탈은 어중간하게 차 있지 말고, 확실히 차 있거나(1) 확실히 비어 있어라(0)"</strong>입니다. 수식으로는 점유수가 0이나 1에서 벗어난 만큼 에너지 벌점을 주는 항을 더하는 것이고, 벌점의 세기가 U(정확히는 U_eff = U − J, VASP의 Dudarev 방식)입니다. 이 벌점이 SIE 때문에 생긴, 전자가 퍼지는 쪽을 선호하는 경향을 상쇄해서 전자를 국재화된 정수 점유 쪽으로 돌려놓습니다. 그러면 Mn³⁺과 Mn⁴⁺가 더 뚜렷하게 구분되고, <a href="dft-theory-2">이론 [2]</a>에서 쓴 "자기모멘트로 산화수 읽기"도 더 깔끔해집니다.
           </p>
 
           <h2>U 값을 정하는 방법</h2>
@@ -120,8 +120,8 @@
           </p>
 
           <nav class="post-nav">
-            <a href="dft-practice-2.html"><span>이전</span>DFT 실습 [2] — ENCUT 수렴 테스트: 폴더 여덟 개로 그린 첫 수렴 곡선</a>
-            <a href="dft-practice-3.html"><span>다음</span>DFT 실습 [3] — k점 수렴 테스트: 2×2×1에서는 다른 자기 상태로 수렴했다</a>
+            <a href="dft-practice-2"><span>이전</span>DFT 실습 [2] — ENCUT 수렴 테스트: 폴더 여덟 개로 그린 첫 수렴 곡선</a>
+            <a href="dft-practice-3"><span>다음</span>DFT 실습 [3] — k점 수렴 테스트: 2×2×1에서는 다른 자기 상태로 수렴했다</a>
           </nav>
 
           <div class="author-card">
@@ -171,6 +171,6 @@
       </div>
     </footer>
     <script src="../assets/posts.js?v=8420372d"></script>
-    <script src="../assets/site.js?v=7c2a6c80"></script>
+    <script src="../assets/site.js?v=d2b4ef11"></script>
   </body>
 </html>

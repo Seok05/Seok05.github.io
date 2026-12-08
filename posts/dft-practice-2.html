@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="DFT 실습 [2] — ENCUT 수렴 테스트: 폴더 여덟 개로 그린 첫 수렴 곡선" />
     <meta property="og:description" content="INCAR 열한 줄의 뜻, 계산 로그를 네 단계로 읽는 법, 그리고 for 반복문 하나로 ENCUT 여덟 값을 계산해 설정값을 감이 아니라 데이터로 정한 기록입니다. 기저가 부족해 에너지가 오히려 낮게 나오는 경우에 속지 않는 법도 배웠습니다." />
-    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-2.html" />
+    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-2" />
     <meta property="og:image" content="https://blog.seoklabs.com/assets/social/dft-practice-2.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -46,7 +46,7 @@
               <a class="chip-cat" href="../?cat=dft">연구 · DFT</a><span class="tag">VASP 실습</span><span>2026.08.24</span>
             </div>
             <h1>DFT 실습 [2] — ENCUT 수렴 테스트: 폴더 여덟 개로 그린 첫 수렴 곡선</h1>
-            <p class="lede">DFT 계산의 정확도를 정하는 설정 중 하나가 ENCUT입니다. 파동함수를 평면파(사인파)의 합으로 나타낼 때 어디까지의 평면파를 쓸지 정하는 값입니다. <a href="first-dft-run.html">실습 [1]</a>에서 첫 에너지는 얻었지만, 숫자가 나온 것과 그 숫자를 믿을 수 있는 건 다른 문제입니다. 이번에는 입력 파일 열한 줄을 하나씩 설명하고, 계산 로그 읽는 법을 정리한 다음, ENCUT을 여덟 가지 값으로 바꿔 계산한 수렴 곡선으로 ENCUT을 감이 아니라 데이터로 정했습니다.</p>
+            <p class="lede">DFT 계산의 정확도를 정하는 설정 중 하나가 ENCUT입니다. 파동함수를 평면파(사인파)의 합으로 나타낼 때 어디까지의 평면파를 쓸지 정하는 값입니다. <a href="first-dft-run">실습 [1]</a>에서 첫 에너지는 얻었지만, 숫자가 나온 것과 그 숫자를 믿을 수 있는 건 다른 문제입니다. 이번에는 입력 파일 열한 줄을 하나씩 설명하고, 계산 로그 읽는 법을 정리한 다음, ENCUT을 여덟 가지 값으로 바꿔 계산한 수렴 곡선으로 ENCUT을 감이 아니라 데이터로 정했습니다.</p>
           </div>
 
           <figure class="shot wide illus">
@@ -76,7 +76,7 @@
           </div>
 
           <p>
-            정리하다 보니 <strong>설정값마다 출처가 있다</strong>는 게 보였습니다. ENCUT=520은 POTCAR에 적힌 원소별 요구치(ENMAX) 중 최댓값인 산소의 400 eV에 관례 계수 1.3을 곱한 값이고, MAGMOM의 4는 <a href="dft-theory-2.html">이론 [2]</a>에서 훈트 규칙으로 유도한 값입니다. "남들이 쓰길래"는 출처가 될 수 없습니다.
+            정리하다 보니 <strong>설정값마다 출처가 있다</strong>는 게 보였습니다. ENCUT=520은 POTCAR에 적힌 원소별 요구치(ENMAX) 중 최댓값인 산소의 400 eV에 관례 계수 1.3을 곱한 값이고, MAGMOM의 4는 <a href="dft-theory-2">이론 [2]</a>에서 훈트 규칙으로 유도한 값입니다. "남들이 쓰길래"는 출처가 될 수 없습니다.
           </p>
 
           <h2>계산 로그 읽는 네 단계</h2>
@@ -172,7 +172,7 @@ enc700   -.66689650E+02</code></pre>
           </div>
 
           <nav class="post-nav">
-            <a href="dft-theory-2.html"><span>이전</span>DFT 이론 [2] — 자기모멘트 12.0은 어떻게 Mn³⁺의 증명이 되는가</a>
+            <a href="dft-theory-2"><span>이전</span>DFT 이론 [2] — 자기모멘트 12.0은 어떻게 Mn³⁺의 증명이 되는가</a>
           </nav>
 
           <div class="author-card">
@@ -222,6 +222,6 @@ enc700   -.66689650E+02</code></pre>
       </div>
     </footer>
     <script src="../assets/posts.js?v=8420372d"></script>
-    <script src="../assets/site.js?v=7c2a6c80"></script>
+    <script src="../assets/site.js?v=d2b4ef11"></script>
   </body>
 </html>

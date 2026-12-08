@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="DFT 실습 [7] — 스핀 배치 비교: Na를 빼기 전은 반강자성, 뺀 뒤는 강자성" />
     <meta property="og:description" content="실습 [6]의 전압은 두 Mn의 스핀이 같은 방향이라는 가정으로 계산했습니다. 스핀 방향을 바꿔 보니 Na를 빼기 전 구조는 반강자성이, 뺀 구조는 강자성이 안정했고, 각 조성의 가장 낮은 상태끼리 비교한 전압은 2.42 V였습니다. Mn#1의 가수 판정과 첫 배열 열거까지." />
-    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-7.html" />
+    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-7" />
     <meta property="og:image" content="https://blog.seoklabs.com/assets/social/dft-practice-7.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -46,7 +46,7 @@
               <a class="chip-cat" href="../?cat=dft">연구 · DFT</a><span class="tag">VASP 실습</span><span>2026.09.27</span>
             </div>
             <h1>DFT 실습 [7] — 스핀 배치 비교: Na를 빼기 전은 반강자성, 뺀 뒤는 강자성</h1>
-            <p class="lede">α-NaMnO₂(MnO₂ 층 사이에 Na가 들어 있는 배터리 양극 물질)에서 Na를 절반 뺄 때의 전압을 <a href="dft-practice-6.html">실습 [6]</a>에서 처음 계산했습니다(2.40 V). 그 계산에는 확인할 게 두 가지 남아 있었습니다. 하나는 Na를 뺀 구조의 Mn#1이 정말 Mn³⁺인지, 다른 하나는 두 Mn의 스핀이 같은 방향이라는 가정이 전압을 얼마나 바꾸는지입니다. 첫 번째를 확인하다가 제 판단 실수를 바로잡았고, 두 번째에서는 Na를 빼기 전과 뺀 뒤의 구조가 서로 다른 스핀 배치를 선호한다는 걸 알게 됐습니다.</p>
+            <p class="lede">α-NaMnO₂(MnO₂ 층 사이에 Na가 들어 있는 배터리 양극 물질)에서 Na를 절반 뺄 때의 전압을 <a href="dft-practice-6">실습 [6]</a>에서 처음 계산했습니다(2.40 V). 그 계산에는 확인할 게 두 가지 남아 있었습니다. 하나는 Na를 뺀 구조의 Mn#1이 정말 Mn³⁺인지, 다른 하나는 두 Mn의 스핀이 같은 방향이라는 가정이 전압을 얼마나 바꾸는지입니다. 첫 번째를 확인하다가 제 판단 실수를 바로잡았고, 두 번째에서는 Na를 빼기 전과 뺀 뒤의 구조가 서로 다른 스핀 배치를 선호한다는 걸 알게 됐습니다.</p>
           </div>
 
           <figure class="shot wide illus">
@@ -58,7 +58,7 @@
             <p class="box-label">이 글에 나오는 말</p>
             <ul>
               <li><strong>원래 구조와 Na 뺀 구조</strong>: 이 글의 8원자 셀에서 Na가 다 찬 Na₂Mn₂O₄(x = 1)를 원래 구조, Na 하나를 뺀 NaMn₂O₄(x = 0.5)를 Na 뺀 구조라고 부릅니다. Na 뺀 구조의 두 Mn을 Mn#1, Mn#2라고 부릅니다.</li>
-              <li><strong>자기모멘트로 가수 읽기</strong>: DFT는 가수를 직접 출력하지 않아서 Mn마다 계산한 자기모멘트로 읽습니다. 실습 [5]부터 쓴 C2/m 구조에서 Mn³⁺는 약 3.8 μB, Mn⁴⁺는 약 3.1~3.2 μB입니다(<a href="dft-theory-2.html">이론 [2]</a>).</li>
+              <li><strong>자기모멘트로 가수 읽기</strong>: DFT는 가수를 직접 출력하지 않아서 Mn마다 계산한 자기모멘트로 읽습니다. 실습 [5]부터 쓴 C2/m 구조에서 Mn³⁺는 약 3.8 μB, Mn⁴⁺는 약 3.1~3.2 μB입니다(<a href="dft-theory-2">이론 [2]</a>).</li>
               <li><strong>강자성(FM), 반강자성(AFM), 준강자성</strong>: 모든 Mn의 스핀이 같은 방향이면 강자성, 이웃한 스핀이 반대 방향이라 합이 0이면 반강자성, 반대 방향인데 크기가 달라 합이 0이 아니면 준강자성입니다.</li>
               <li><strong>MAGMOM</strong>: VASP 입력에서 원자마다 주는 초기 자기모멘트입니다. 부호로 스핀 방향을 정합니다.</li>
               <li><strong>바닥 상태</strong>: 같은 조성에서 계산한 상태 가운데 에너지가 가장 낮은 것입니다.</li>
@@ -67,7 +67,7 @@
           </div>
 
           <h2>Mn#1의 가수 확인</h2>
-          <p>실습 [6]에서 Na를 뺀 구조의 Mn#1은 d 모멘트가 3.86 μB였고, 저는 이걸 기대보다 낮다고 읽었습니다. 문제는 그 기대값이었습니다. 제가 기준으로 삼은 건 <a href="dft-practice-4.html">실습 [4]</a>의 4.35 μB였는데, 이건 실습 [1]~[4]에서 쓴 R-3m 이상화 구조의 값이었습니다. 그래서 같은 C2/m 원래 구조의 이온별 모멘트를 기준값으로 뽑아 나란히 놓아 봤습니다.</p>
+          <p>실습 [6]에서 Na를 뺀 구조의 Mn#1은 d 모멘트가 3.86 μB였고, 저는 이걸 기대보다 낮다고 읽었습니다. 문제는 그 기대값이었습니다. 제가 기준으로 삼은 건 <a href="dft-practice-4">실습 [4]</a>의 4.35 μB였는데, 이건 실습 [1]~[4]에서 쓴 R-3m 이상화 구조의 값이었습니다. 그래서 같은 C2/m 원래 구조의 이온별 모멘트를 기준값으로 뽑아 나란히 놓아 봤습니다.</p>
 
           <div class="table-scroll">
             <table>
@@ -244,6 +244,6 @@ groups = StructureMatcher().group_structures(cands)
     </footer>
 
     <script src="../assets/posts.js?v=8420372d"></script>
-    <script src="../assets/site.js?v=7c2a6c80"></script>
+    <script src="../assets/site.js?v=d2b4ef11"></script>
   </body>
 </html>

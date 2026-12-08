@@ -42,7 +42,7 @@
     return d.slice(5); // 08.27
   }
   function href(p) {
-    return root + "posts/" + p.slug + ".html";
+    return root + "posts/" + p.slug;
   }
   function byOrder(a, b) {
     return (a.order || 0) - (b.order || 0);
@@ -238,7 +238,7 @@
 
   var current = null;
   if (!isIndex) {
-    var m = location.pathname.match(/([^\/]+)\.html$/);
+    var m = location.pathname.match(/\/posts\/([^\/]+?)(?:\.html)?\/?$/);
     var slug = m ? decodeURIComponent(m[1]) : null;
     for (var i = 0; i < posts.length; i++) if (posts[i].slug === slug) current = posts[i];
   }
@@ -623,8 +623,8 @@
         '<a class="ss-name" href="' + root + "?cat=" + current.cat + '">' + esc(c ? c.name : current.cat) + "</a>" +
         '<span class="ss-pos">' + (pos + 1) + " / " + chain.length + "</span>" +
         '<span class="ss-links">' +
-        (pos > 0 ? '<a href="' + chain[pos - 1].slug + '.html" aria-label="이전 편">←</a>' : '<span class="dim">←</span>') +
-        (pos >= 0 && pos < chain.length - 1 ? '<a href="' + chain[pos + 1].slug + '.html" aria-label="다음 편">→</a>' : '<span class="dim">→</span>') +
+        (pos > 0 ? '<a href="' + chain[pos - 1].slug + '" aria-label="이전 편">←</a>' : '<span class="dim">←</span>') +
+        (pos >= 0 && pos < chain.length - 1 ? '<a href="' + chain[pos + 1].slug + '" aria-label="다음 편">→</a>' : '<span class="dim">→</span>') +
         "</span>";
       head.parentNode.insertBefore(strip, head);
     }
@@ -799,7 +799,7 @@
         pnav.setAttribute("aria-label", "이어지는 글");
         pnav.innerHTML = items
           .map(function (it) {
-            return '<a class="' + it[0] + '" href="' + it[2].slug + '.html"><span>' + it[1] + "</span>" + esc(it[2].title) + "</a>";
+            return '<a class="' + it[0] + '" href="' + it[2].slug + '"><span>' + it[1] + "</span>" + esc(it[2].title) + "</a>";
           })
           .join("\n");
       } else if (pnav) {
@@ -818,7 +818,7 @@
               return (
                 "<li" + (on ? ' class="on"' : "") + '><span class="num">' + pad2(p.order || 0) + "</span>" +
                 "<span>" + trackChip(p, chainTracks) +
-                (on ? '<span class="t">' + esc(bareTitle(p.title)) + " <em>지금 읽는 글</em></span>" : '<a href="' + p.slug + '.html">' + esc(bareTitle(p.title)) + "</a>") +
+                (on ? '<span class="t">' + esc(bareTitle(p.title)) + " <em>지금 읽는 글</em></span>" : '<a href="' + p.slug + '">' + esc(bareTitle(p.title)) + "</a>") +
                 "</span>" +
                 "</li>"
               );
@@ -835,8 +835,8 @@
         if (document.body.classList.contains("pal-open")) return;
         var t = e.target;
         if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-        if (e.key === "ArrowLeft" && pos > 0) location.href = chain[pos - 1].slug + ".html";
-        if (e.key === "ArrowRight" && pos >= 0 && pos < chain.length - 1) location.href = chain[pos + 1].slug + ".html";
+        if (e.key === "ArrowLeft" && pos > 0) location.href = chain[pos - 1].slug;
+        if (e.key === "ArrowRight" && pos >= 0 && pos < chain.length - 1) location.href = chain[pos + 1].slug;
       });
 
       // 검색엔진용 구조화 데이터 + 대표 주소
@@ -847,7 +847,7 @@
   function injectSeo(p) {
     var base = SITE.url || "";
     if (!base) return;
-    var url = base + "/posts/" + p.slug + ".html";
+    var url = base + "/posts/" + p.slug;
     var link = document.createElement("link");
     link.rel = "canonical";
     link.href = url;

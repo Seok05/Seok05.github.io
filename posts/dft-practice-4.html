@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="DFT 실습 [4] — GGA+U 첫 계산: U를 걸자 Mn 자기모멘트가 커졌다" />
     <meta property="og:description" content="Mn d 오비탈에 U = 3.9 eV를 걸어 이론 [3]의 예측대로 d 전자가 Mn에 더 모이는지 확인했습니다. INCAR 여섯 줄로 Mn d 모멘트가 3.85에서 4.35 μB로 커졌고, GGA와 GGA+U의 총 에너지를 직접 비교하면 안 되는 이유도 4.5 eV 차이로 확인했습니다." />
-    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-4.html" />
+    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-4" />
     <meta property="og:image" content="https://blog.seoklabs.com/assets/social/dft-practice-4.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -46,7 +46,7 @@
               <a class="chip-cat" href="../?cat=dft">연구 · DFT</a><span class="tag">VASP 실습</span><span>2026.09.27</span>
             </div>
             <h1>DFT 실습 [4] — GGA+U 첫 계산: U를 걸자 Mn 자기모멘트가 커졌다</h1>
-            <p class="lede">α-NaMnO₂(MnO₂ 층 사이에 Na가 들어 있는 배터리 양극 물질)를 표준 DFT(GGA)로 계산하면 Mn의 d 전자가 실제보다 넓게 퍼지는 오차가 생깁니다(<a href="dft-theory-3.html">이론 [3]</a>). 이걸 보정하는 방법이 d 오비탈에 벌점 U를 거는 GGA+U입니다. 이번에는 같은 구조에 U = 3.9 eV를 걸어서, 이론 [3]에 적은 예측("U를 걸면 d 전자가 Mn 원자 쪽에 더 모인다")이 계산에서도 나오는지 확인했습니다. <a href="dft-practice-3.html">실습 [3]</a>(8월 25일) 이후 한 달 만의 계산이었는데, 다시 손에 익히는 데 20분이면 충분했습니다. 랩노트와 이 블로그에 남긴 지난 글 덕분입니다.</p>
+            <p class="lede">α-NaMnO₂(MnO₂ 층 사이에 Na가 들어 있는 배터리 양극 물질)를 표준 DFT(GGA)로 계산하면 Mn의 d 전자가 실제보다 넓게 퍼지는 오차가 생깁니다(<a href="dft-theory-3">이론 [3]</a>). 이걸 보정하는 방법이 d 오비탈에 벌점 U를 거는 GGA+U입니다. 이번에는 같은 구조에 U = 3.9 eV를 걸어서, 이론 [3]에 적은 예측("U를 걸면 d 전자가 Mn 원자 쪽에 더 모인다")이 계산에서도 나오는지 확인했습니다. <a href="dft-practice-3">실습 [3]</a>(8월 25일) 이후 한 달 만의 계산이었는데, 다시 손에 익히는 데 20분이면 충분했습니다. 랩노트와 이 블로그에 남긴 지난 글 덕분입니다.</p>
           </div>
 
           <figure class="shot wide illus">
@@ -60,7 +60,7 @@
               <li><strong>GGA와 GGA+U</strong>: GGA는 표준 DFT에서 쓰는 근사 범함수 계열입니다(여기서는 PBE). GGA+U는 여기에 d 오비탈의 점유가 0이나 1에서 벗어날수록 에너지를 높이는 벌점 항을 더한 것이고, 그 세기가 U입니다.</li>
               <li><strong>자기상호작용 오차(SIE)</strong>: 근사 범함수에서 전자가 자기 자신과 반발하는 가짜 항이 남는 오차입니다. 좁은 곳에 모인 d 전자일수록 커서, GGA는 d 전자를 실제보다 넓게 퍼뜨립니다.</li>
               <li><strong>국재화</strong>: 전자가 한 원자 근처에 모여 있는 것입니다.</li>
-              <li><strong>이온별 자기모멘트와 산소 분극</strong>: 원자마다 둘레의 구 안에서 잰 스핀 밀도입니다. Mn의 값으로 가수를 읽고(<a href="dft-theory-2.html">이론 [2]</a>), 산소에 생긴 작은 값을 산소 분극이라고 부릅니다.</li>
+              <li><strong>이온별 자기모멘트와 산소 분극</strong>: 원자마다 둘레의 구 안에서 잰 스핀 밀도입니다. Mn의 값으로 가수를 읽고(<a href="dft-theory-2">이론 [2]</a>), 산소에 생긴 작은 값을 산소 분극이라고 부릅니다.</li>
             </ul>
           </div>
 
@@ -85,7 +85,7 @@ LDAUJ    =  0  0  0
 LMAXMIX  = 4</code></pre>
           <ul>
             <li>
-              <strong>LDAUTYPE = 2.</strong> Dudarev 방식입니다. <a href="paper-1-wang2006.html">Paper [1]</a>에서 본 식 (U_eff/2)·Σn(1−n)입니다. U와 J의 차이만 들어가는 형식이라 LDAUJ는 0으로 두고 LDAUU에 U_eff를 바로 씁니다.
+              <strong>LDAUTYPE = 2.</strong> Dudarev 방식입니다. <a href="paper-1-wang2006">Paper [1]</a>에서 본 식 (U_eff/2)·Σn(1−n)입니다. U와 J의 차이만 들어가는 형식이라 LDAUJ는 0으로 두고 LDAUU에 U_eff를 바로 씁니다.
             </li>
             <li>
               <strong>LDAUL = -1 2 -1.</strong> 원소마다 어느 오비탈에 U를 걸지 정합니다. 순서는 POSCAR의 원소 순서(Na, Mn, O) 그대로이고, Na와 O는 걸지 않고(−1) Mn의 d 오비탈(l=2)에만 겁니다. 논문에서 배운 대로 <em>U는 한 원자에 모여 있는 d 전자를 위한 보정이고, 넓게 퍼진 전자에 걸면 오히려 결과가 나빠지기</em> 때문입니다.
@@ -151,7 +151,7 @@ LMAXMIX  = 4</code></pre>
               <strong>d 전자가 Mn에 더 모였습니다.</strong> SIE는 d 전자를 실제보다 퍼뜨리고 U는 그걸 상쇄해서 d 전자를 Mn 쪽으로 다시 모은다는 이론 [3]의 내용이 +0.49 μB라는 숫자로 나왔습니다. Paper [1]의 Table II가 산화물 17개에서 보여 준 것과 방향도 크기(+0.3~0.5 μB)도 같습니다.
             </li>
             <li>
-              <strong>산소의 −0.25.</strong> O 여섯 개가 전부 Mn과 반대 방향으로 분극돼 있습니다. Mn의 d 오비탈이 산소 2p 오비탈과 섞이면서(혼성) 생긴 반대 방향 분극이고, 초교환(superexchange) 상호작용에서 보이는 특징입니다. <a href="dft-theory-2.html">이론 [2]</a>에서는 셀 전체 모멘트 11.9991이 12보다 조금 작은 이유를 산소 쪽으로 퍼진 모멘트로 설명했는데, +U 계산에서는 그 산소 모멘트가 이온별 표에 뚜렷하게 보입니다.
+              <strong>산소의 −0.25.</strong> O 여섯 개가 전부 Mn과 반대 방향으로 분극돼 있습니다. Mn의 d 오비탈이 산소 2p 오비탈과 섞이면서(혼성) 생긴 반대 방향 분극이고, 초교환(superexchange) 상호작용에서 보이는 특징입니다. <a href="dft-theory-2">이론 [2]</a>에서는 셀 전체 모멘트 11.9991이 12보다 조금 작은 이유를 산소 쪽으로 퍼진 모멘트로 설명했는데, +U 계산에서는 그 산소 모멘트가 이온별 표에 뚜렷하게 보입니다.
             </li>
             <li>
               <strong>왜 4.0이 아니라 4.35일까요.</strong> 형식 이온 그림(d⁴ = 4.0)은 이상화한 값이고, 모멘트를 세는 투영 구 안에 O 2p와 섞인 성분이 같이 잡히기 때문입니다. Paper [1] §8.1에서 "d 전자는 하나로 정의되지 않는다"고 했던 것, 그러니까 어느 범위까지를 원자에 넣어 세느냐에 따라 값이 달라진다는 점이 여기서 보입니다. 중요한 건 절대값이 아니라 GGA 대비 <em>방향과 크기</em>이고, 그건 교과서와 맞습니다.
@@ -170,7 +170,7 @@ LMAXMIX  = 4</code></pre>
           </ul>
 
           <div class="box">
-            <p style="margin: 0"><strong>다음.</strong> 범함수 비교의 나머지 절반인 <strong>r2SCAN</strong>입니다. r2SCAN은 GGA보다 한 단계 높은 근사(meta-GGA, <a href="dft-explained.html">이론 [1]</a>)인데, 경험적으로 정한 U 없이 범함수만으로 어디까지 맞는지 같은 구조로 확인해 볼 생각입니다. GGA / GGA+U / r2SCAN 세 방법의 Mn 모멘트와 격자를 나란히 놓고 봅니다. 이 연구(고엔트로피 Na 층상 산화물)에서 어떤 방법을 쓸지가 걸린 비교라, 이 시리즈에서 처음으로 답을 모르는 채 결과를 기다리는 계산이 됩니다.</p>
+            <p style="margin: 0"><strong>다음.</strong> 범함수 비교의 나머지 절반인 <strong>r2SCAN</strong>입니다. r2SCAN은 GGA보다 한 단계 높은 근사(meta-GGA, <a href="dft-explained">이론 [1]</a>)인데, 경험적으로 정한 U 없이 범함수만으로 어디까지 맞는지 같은 구조로 확인해 볼 생각입니다. GGA / GGA+U / r2SCAN 세 방법의 Mn 모멘트와 격자를 나란히 놓고 봅니다. 이 연구(고엔트로피 Na 층상 산화물)에서 어떤 방법을 쓸지가 걸린 비교라, 이 시리즈에서 처음으로 답을 모르는 채 결과를 기다리는 계산이 됩니다.</p>
           </div>
 
           <div class="author-card">
@@ -217,6 +217,6 @@ LMAXMIX  = 4</code></pre>
     </footer>
 
     <script src="../assets/posts.js?v=8420372d"></script>
-    <script src="../assets/site.js?v=7c2a6c80"></script>
+    <script src="../assets/site.js?v=d2b4ef11"></script>
   </body>
 </html>

@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="DFT 실습 [5] — 실제 구조로 첫 이완 계산: MnO₆ 팔면체의 얀-텔러 왜곡" />
     <meta property="og:description" content="손으로 만든 이상화 구조 대신 Materials Project에서 실제 NaMnO₂ 구조를 받아 왔습니다. 파이썬 버전 문제를 풀고 다형체 11개를 조회한 뒤 처음으로 이완 계산을 두 번 돌렸고, Mn–O 결합 여섯 개 중 둘만 긴 얀-텔러 왜곡(1.970 Å 넷, 2.436 Å 둘)을 확인했습니다." />
-    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-5.html" />
+    <meta property="og:url" content="https://blog.seoklabs.com/posts/dft-practice-5" />
     <meta property="og:image" content="https://blog.seoklabs.com/assets/social/dft-practice-5.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -46,7 +46,7 @@
               <a class="chip-cat" href="../?cat=dft">연구 · DFT</a><span class="tag">VASP 실습</span><span>2026.09.27</span>
             </div>
             <h1>DFT 실습 [5] — 실제 구조로 첫 이완 계산: MnO₆ 팔면체의 얀-텔러 왜곡</h1>
-            <p class="lede">α-NaMnO₂는 MnO₂ 층 사이에 Na가 들어 있는 배터리 양극 물질입니다. <a href="first-dft-run.html">실습 [1]</a>부터 <a href="dft-practice-4.html">실습 [4]</a>까지는 격자 상수를 넣어 손으로 만든 이상화 구조(R-3m)로 계산 설정을 익혔습니다. 연구에 쓰려면 실제 구조가 필요해서, 이번에는 재료 데이터베이스 Materials Project에서 실제 구조를 받아 오고 처음으로 원자와 격자를 움직이는 이완 계산을 돌렸습니다. 그 결과에서 Mn³⁺ 둘레의 MnO₆ 팔면체가 한 방향으로 늘어나는 얀-텔러 왜곡을 결합 길이로 확인했습니다.</p>
+            <p class="lede">α-NaMnO₂는 MnO₂ 층 사이에 Na가 들어 있는 배터리 양극 물질입니다. <a href="first-dft-run">실습 [1]</a>부터 <a href="dft-practice-4">실습 [4]</a>까지는 격자 상수를 넣어 손으로 만든 이상화 구조(R-3m)로 계산 설정을 익혔습니다. 연구에 쓰려면 실제 구조가 필요해서, 이번에는 재료 데이터베이스 Materials Project에서 실제 구조를 받아 오고 처음으로 원자와 격자를 움직이는 이완 계산을 돌렸습니다. 그 결과에서 Mn³⁺ 둘레의 MnO₆ 팔면체가 한 방향으로 늘어나는 얀-텔러 왜곡을 결합 길이로 확인했습니다.</p>
           </div>
 
           <figure class="shot wide illus">
@@ -149,7 +149,7 @@ pip install pymatgen mp-api --no-cache-dir  # 캐시를 남기지 않음</code><
           </figure>
 
           <h2>가장 안정한 구조가 C2/m인 이유</h2>
-          <p>가장 안정한 구조의 격자는 a = 5.67, b = 2.86, c = 5.76 Å에 β = 113.3°입니다. 축 사이 각이 직각이 아닌, 기울어진 셀입니다. 원인은 Mn³⁺입니다. <a href="dft-theory-2.html">이론 [2]</a>의 전자 배치 그림에서 고스핀 d⁴는 에너지가 높은 d 오비탈 두 개(e_g)에 전자가 <strong>하나만</strong> 들어가 있었습니다. 에너지가 같은 오비탈 두 개에 전자가 하나뿐인 상태는 불안정해서, 결정은 MnO₆ 팔면체를 한 방향으로 늘여서 두 오비탈의 에너지를 갈라놓습니다. 이게 얀-텔러 효과입니다. 모든 Mn의 팔면체가 같은 방향으로 늘어나면 격자 전체가 기울어지고, 그 결과가 C2/m입니다. 그렇다면 이 구조를 이완 계산했을 때 Mn–O 결합 길이가 짧은 것과 긴 것으로 갈라져 있어야 합니다. 이번 계산에서 확인하려는 가설입니다.</p>
+          <p>가장 안정한 구조의 격자는 a = 5.67, b = 2.86, c = 5.76 Å에 β = 113.3°입니다. 축 사이 각이 직각이 아닌, 기울어진 셀입니다. 원인은 Mn³⁺입니다. <a href="dft-theory-2">이론 [2]</a>의 전자 배치 그림에서 고스핀 d⁴는 에너지가 높은 d 오비탈 두 개(e_g)에 전자가 <strong>하나만</strong> 들어가 있었습니다. 에너지가 같은 오비탈 두 개에 전자가 하나뿐인 상태는 불안정해서, 결정은 MnO₆ 팔면체를 한 방향으로 늘여서 두 오비탈의 에너지를 갈라놓습니다. 이게 얀-텔러 효과입니다. 모든 Mn의 팔면체가 같은 방향으로 늘어나면 격자 전체가 기울어지고, 그 결과가 C2/m입니다. 그렇다면 이 구조를 이완 계산했을 때 Mn–O 결합 길이가 짧은 것과 긴 것으로 갈라져 있어야 합니다. 이번 계산에서 확인하려는 가설입니다.</p>
 
           <h2>원자와 격자를 움직이는 이완 설정</h2>
           <p>지금까지는 원자를 고정하고 전자 상태만 계산했습니다(<code>NSW = 0</code>). 이번에는 처음으로 원자를 움직입니다. 원자에 걸리는 힘을 계산하고, 힘을 따라 원자와 격자를 옮기고, 다시 전자 상태를 계산하는 걸 힘이 거의 0이 될 때까지 반복합니다. INCAR에 새로 넣은 줄들입니다.</p>
@@ -164,7 +164,7 @@ EDIFFG = -0.02    ! 음수 = 힘 기준. 모든 힘 &lt; 0.02 eV/Å면 종료</c
             현상이기 때문입니다. 셀 모양을 고정하면 이 왜곡을 볼 수 없습니다. U는 실습 [4]와 같은
             3.9 eV를 그대로 걸었습니다.
           </p>
-          <p>k점 격자도 다시 정했습니다. <a href="dft-practice-3.html">실습 [3]</a>에서 6×6×2로 정했지만, 그 값은 옛 셀(a = 2.95, c = 15.8 Å)에 맞춘 것이었습니다. 새 셀은 축 길이가 전혀 다르므로 같은 규칙(축 길이 × k점 수 ≈ 20~30 Å)을 다시 적용하면, 5.67×4, 2.86×8, 5.76×4가 모두 약 23 Å이 되는 <strong>4×8×4</strong>가 됩니다. 고정해야 하는 것은 k점 숫자가 아니라 이 규칙입니다.</p>
+          <p>k점 격자도 다시 정했습니다. <a href="dft-practice-3">실습 [3]</a>에서 6×6×2로 정했지만, 그 값은 옛 셀(a = 2.95, c = 15.8 Å)에 맞춘 것이었습니다. 새 셀은 축 길이가 전혀 다르므로 같은 규칙(축 길이 × k점 수 ≈ 20~30 Å)을 다시 적용하면, 5.67×4, 2.86×8, 5.76×4가 모두 약 23 Å이 되는 <strong>4×8×4</strong>가 됩니다. 고정해야 하는 것은 k점 숫자가 아니라 이 규칙입니다.</p>
 
           <h2>1차 이완, 9스텝에 부피 +5.9%</h2>
           <p>계산은 9번의 이온 스텝 끝에 <code>reached required accuracy</code>를 찍고 멈췄습니다. 스텝 한도에 걸린 게 아니라 힘 기준을 통과해서 끝났다는 뜻입니다. 스텝마다 자기모멘트는 <strong>8.0000</strong>(Mn 2개 × 4 μB)을 유지했으니, 원자와 격자가 움직이는 동안에도 Mn³⁺ 고스핀 상태가 그대로였습니다. 그리고 F와 E0가 소수점 끝까지 같았습니다. 스미어링이 에너지를 바꾸지 않았다는 건 페르미 준위 근처에 반쯤 찬 상태가 없다는 뜻이고, 밴드갭이 열린 절연체라는 걸 로그 한 줄로 알 수 있었습니다.</p>
@@ -282,7 +282,7 @@ Mn#3: 1.970  1.970  1.970  1.970  2.436  2.436</code></pre>
           </ul>
 
           <div class="box">
-            <p style="margin: 0"><strong>다음.</strong> 첫 물성 계산인 전압입니다. 이 구조에서 Na를 하나 빼고(충전에 해당), V = [E(Na 빠진 구조) + E(Na 금속) − E(원래 구조)] / e로 전압을 구합니다. <a href="dft-theory-2.html">이론 [2]</a>에서 남겨 둔 질문, Na를 빼면 Mn 하나가 4+로 바뀌니 자기모멘트가 어떻게 변해야 하는지도 그때 계산으로 확인합니다. 이 연구의 첫 물성 데이터가 됩니다.</p>
+            <p style="margin: 0"><strong>다음.</strong> 첫 물성 계산인 전압입니다. 이 구조에서 Na를 하나 빼고(충전에 해당), V = [E(Na 빠진 구조) + E(Na 금속) − E(원래 구조)] / e로 전압을 구합니다. <a href="dft-theory-2">이론 [2]</a>에서 남겨 둔 질문, Na를 빼면 Mn 하나가 4+로 바뀌니 자기모멘트가 어떻게 변해야 하는지도 그때 계산으로 확인합니다. 이 연구의 첫 물성 데이터가 됩니다.</p>
           </div>
 
           <div class="author-card">
@@ -329,6 +329,6 @@ Mn#3: 1.970  1.970  1.970  1.970  2.436  2.436</code></pre>
     </footer>
 
     <script src="../assets/posts.js?v=8420372d"></script>
-    <script src="../assets/site.js?v=7c2a6c80"></script>
+    <script src="../assets/site.js?v=d2b4ef11"></script>
   </body>
 </html>

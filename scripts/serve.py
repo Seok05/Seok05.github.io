@@ -14,6 +14,13 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):  # 조용히
         pass
 
+    def translate_path(self, path):
+        # GitHub Pages처럼 /posts/slug 를 posts/slug.html 로 연다(주소에 .html을 안 붙인다)
+        p = super().translate_path(path)
+        if not os.path.exists(p) and os.path.exists(p + ".html"):
+            return p + ".html"
+        return p
+
 
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8940
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))

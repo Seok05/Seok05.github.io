@@ -187,6 +187,12 @@ AI 티의 원인이었다. 39편 306개를 아래 규칙으로 한 번에 고쳤
 - 본문은 습니다체 서사 톤(Paper 카테고리 포함).
 - 위 "글쓰기 규칙"을 지켰는지 본다: 글머리 맥락, 용어 정의, 비유 없음, 습니다체 하나, 내부 문서 언급 없음.
 
+## 주소 규칙 (2026-12-08)
+
+- 글 주소에 `.html`을 붙이지 않는다: `https://blog.seoklabs.com/posts/<slug>`. GitHub Pages가 `posts/<slug>.html`을 열어 준다
+  (예전 `.html` 주소도 그대로 열린다). site.js·build-meta.mjs(canonical·og:url·피드·사이트맵)·글 사이 링크 모두 이 꼴로 쓴다.
+  파일 이름은 그대로 `posts/<slug>.html`. 로컬 serve.py도 같은 방식으로 연다.
+
 ## 로컬 미리보기
 
 `.claude/launch.json`의 "blog" 설정이 `scripts/serve.py 8940`을 띄운다(캐시 금지 헤더를 붙인 정적 서버라 고친 CSS·JS가 새로고침만으로 보인다). `.claude/`는 커밋하지 않는다.
