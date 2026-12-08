@@ -529,35 +529,39 @@ kbd {
   font-weight: 500;
 }
 
-/* ── 홈: 왼쪽 소개 카드 + 오른쪽 목록 ────────────────────── */
+/* ── 홈: 히어로 → 주제 카드 → 모든 글 ──────────────────────
+   격자는 240 + 40 + 760 = 1040. 머리글 로고 = 히어로 그림 = 탭의 왼쪽 선 */
 
+.hero,
+.topics,
 .home-grid {
+  width: 100%;
+  max-width: calc(var(--w-site) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+.hero {
   display: grid;
   grid-template-columns: 240px minmax(0, var(--w-list));
   column-gap: var(--s-8);
   align-items: start;
-  width: 100%;
-  max-width: calc(var(--w-site) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: var(--s-10) var(--gutter) 0;
+  padding-top: var(--s-10);
 }
 
-/* 소개 카드는 스크롤해도 머리글 아래에 붙어 있다 */
-.profile {
-  position: sticky;
-  top: calc(var(--header-h) + var(--s-6));
-}
-
-/* 프로필 그림: 둥근 96, 배경을 뺀 그림이라 원 안은 썸네일 배경 토큰(테마를 따라간다) */
 .profile-pic {
   display: block;
   width: 96px;
   height: 96px;
-  margin-bottom: var(--s-5);
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--thumb-bg);
   object-fit: cover;
+}
+
+.hero-id {
+  margin-top: var(--s-4);
 }
 
 .profile-name {
@@ -569,16 +573,8 @@ kbd {
   letter-spacing: -0.015em;
 }
 
-.profile-tagline {
-  margin: var(--s-1) 0 0;
-  color: var(--text-sub);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
 .profile-bio {
-  margin: var(--s-4) 0 0;
+  margin: 0;
   color: var(--text-sub);
   font-size: var(--fs-sm);
   line-height: 1.6;
@@ -588,7 +584,7 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-4);
-  margin-top: var(--s-5);
+  margin-top: var(--s-4);
   font-size: var(--fs-ui);
   font-weight: 600;
 }
@@ -598,86 +594,185 @@ kbd {
   text-underline-offset: 0.2em;
 }
 
-/* 처음이라면: 갈래마다 1편. 제목 13·700, 항목은 갈래·번호(13 흐린 색) 위에 본 제목(14, 한 줄) */
-.profile-start {
+.hero-title {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.hero-lede {
+  max-width: 640px;
+  margin: var(--s-4) 0 0;
+  color: var(--text-sub);
+  font-size: var(--fs-lede);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* 섹션 제목(주제 · 모든 글) */
+.home-h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+/* 주제 카드: 테두리·바탕 없이 그림만 선을 가진다 */
+.topics {
+  padding-top: var(--s-11);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: var(--s-7);
   margin-top: var(--s-6);
 }
 
-.profile-start .side-title {
-  margin: 0 0 var(--s-2);
+.topic {
+  min-width: 0;
 }
 
-.profile-start ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.profile-start li + li {
-  margin-top: var(--s-2);
-}
-
-.profile-start a {
+.topic-link {
   display: block;
-  color: var(--text);
+  color: inherit;
+}
+
+.topic-pic {
+  display: block;
+}
+
+.topic-name {
+  display: block;
+  margin-top: var(--s-4);
+  color: var(--text-strong);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  transition: color 0.15s ease;
+}
+
+.topic-name .n {
+  margin-left: 0.2em;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.topic-link:hover .topic-name {
+  color: var(--accent);
+}
+
+.topic-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: var(--s-2);
+  color: var(--text-sub);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.topic-start {
+  display: block;
+  margin-top: var(--s-3);
   font-size: var(--fs-ui);
   line-height: 1.5;
 }
 
-.profile-start .n {
+.topic-start .go {
   display: block;
-  color: var(--text-faint);
-  font-size: var(--fs-xs);
-  font-weight: 500;
+  color: var(--accent);
+  font-weight: 600;
 }
 
-.profile-start .t {
+.topic-start .t {
   display: block;
   overflow: hidden;
+  color: var(--text);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.profile-start a:hover .t {
+.topic-start:hover .t {
   color: var(--accent);
 }
 
-/* ── 분류 탭 ─────────────────────────────────────────────── */
+/* 모든 글: 왼쪽 240에 제목·편수·세로 탭(스크롤해도 머리글 아래 붙어 있다), 오른쪽 760에 목록 */
+.home-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, var(--w-list));
+  column-gap: var(--s-8);
+  align-items: start;
+  padding-top: var(--s-11);
+  scroll-margin-top: var(--header-h);
+}
+
+.list-side {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-6));
+}
+
+/* 글이 적은 탭을 골라도 페이지가 짧아져 스크롤이 튀지 않게, 목록 칸은 화면 한 장 높이를 지킨다 */
+.home-main {
+  min-height: calc(100vh - var(--header-h));
+}
+
+.list-sum {
+  margin: var(--s-1) 0 0;
+  color: var(--text-sub);
+  font-size: var(--fs-ui);
+}
+
+.list-empty {
+  margin: var(--s-7) 0 0;
+  color: var(--text-sub);
+  font-size: var(--fs-sm);
+}
+
+/* ── 분류 탭: 홈 넓은 화면에서는 세로, 좁으면 가로 알약 ───── */
 
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-top: var(--s-6);
 }
 
 .tabs a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-shrink: 0;
-  height: 36px;
-  padding: 0 var(--s-4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
+  height: 40px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
   color: var(--text);
   font-size: var(--fs-sm);
   font-weight: 500;
   white-space: nowrap;
-  transition: border-color 0.15s ease; /* 고른 탭의 색은 바로 바뀐다(중간색이 비치지 않게) */
 }
 
 .tabs a:hover {
-  border-color: var(--line-strong);
+  background: var(--surface);
   color: var(--text-strong);
 }
 
 .tabs a.on {
-  border-color: var(--text-strong);
   background: var(--text-strong);
   color: var(--bg);
 }
 
 .tabs .n {
-  margin-left: 0.3em;
   color: var(--text-faint);
   font-size: var(--fs-xs);
 }
@@ -702,7 +797,7 @@ kbd {
 
 .post-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px;
+  grid-template-columns: minmax(0, 1fr) 192px;
   gap: var(--s-6);
   align-items: start;
   padding: var(--s-7) 0;
@@ -730,16 +825,8 @@ kbd {
   font-style: normal;
 }
 
-/* 그날의 숫자: 메타 줄 끝, 다른 메타보다 한 단 진하게. 색은 쓰지 않는다(통계 블록처럼 보이면 실패).
-   값은 한 덩어리로만 줄이 바뀐다(단위가 다음 줄로 떨어지지 않게) */
-.row-meta .row-fig,
 .row-meta time {
   white-space: nowrap;
-}
-
-.row-meta .row-fig {
-  color: var(--text-strong);
-  font-weight: 600;
 }
 
 .row-meta .d-short {
@@ -776,6 +863,7 @@ kbd {
 }
 
 .thumb {
+  display: block;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -2141,88 +2229,89 @@ body.pal-open {
   }
 }
 
-/* 소개 카드가 옆에 설 자리가 없으면 위로 올라가 가로형이 된다 */
+/* 옆에 설 자리가 없으면 한 단: 히어로는 그림·이름이 한 줄, 탭은 목록 위 가로 알약 */
 @media (max-width: 999px) {
   .home .site-header .wrap,
-  .home .site-footer .wrap {
+  .home .site-footer .wrap,
+  .hero,
+  .topics,
+  .home-grid {
     max-width: calc(var(--w-list) + 2 * var(--gutter));
   }
 
+  .hero,
   .home-grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--s-8);
-    max-width: calc(var(--w-list) + 2 * var(--gutter));
   }
 
-  /* 가로형 카드: 그림 56이 왼쪽, 이름·한 줄이 오른쪽, 소개·링크·처음이라면은 아래 전체 폭 */
-  .profile {
-    position: static;
+  .hero-side {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    column-gap: var(--s-4);
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--s-3);
     align-items: center;
+    margin-bottom: var(--s-6);
   }
 
   .profile-pic {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--s-2);
     margin: 0;
   }
 
-  .profile-text {
-    min-width: 0;
+  .profile-name {
+    font-size: var(--fs-body);
   }
 
-  .profile-bio,
-  .profile-links,
-  .profile-start {
-    grid-column: 1 / -1;
+  .profile-name::after {
+    content: "·";
+    margin-left: var(--s-2);
+    color: var(--text-faint);
+    font-weight: 400;
+  }
+
+  .profile-bio {
+    font-size: var(--fs-ui);
   }
 
   .profile-links {
-    margin-top: var(--s-3);
+    display: none; /* 링크는 머리글(소개)·바닥글(RSS·GitHub)에 있다 */
   }
 
-  /* 가로형 카드에서는 한 줄 칩: 처음이라면 · DFT 이론 1 · DFT 실습 1 · 첫잔 1 */
-  .profile-start {
-    display: flex;
+  .list-side {
+    position: static;
+  }
+
+  .tabs {
+    flex-direction: row;
     flex-wrap: wrap;
-    gap: var(--s-1) var(--s-3);
-    align-items: baseline;
-    margin-top: var(--s-3);
+    gap: var(--s-2);
+    margin-top: var(--s-4);
   }
 
-  .profile-start .side-title {
-    margin: 0;
+  .tabs a {
+    justify-content: flex-start;
+    gap: 0.3em;
+    height: 36px;
+    padding: 0 var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
   }
 
-  .profile-start ul {
-    display: contents;
+  .tabs a:hover {
+    border-color: var(--line-strong);
+    background: none;
   }
 
-  .profile-start li + li {
-    margin: 0;
-  }
-
-  .profile-start li + li::before {
-    content: "·";
-    margin-right: var(--s-3);
-    color: var(--text-faint);
-  }
-
-  .profile-start a,
-  .profile-start .n {
-    display: inline;
-  }
-
-  .profile-start .n {
-    color: var(--accent);
-    font-size: var(--fs-ui);
-    font-weight: 600;
-  }
-
-  .profile-start .t {
-    display: none;
+  .tabs a.on {
+    border-color: var(--text-strong);
+    background: var(--text-strong);
   }
 }
 
@@ -2240,8 +2329,67 @@ body.pal-open {
     display: none;
   }
 
+  .hero {
+    padding-top: var(--s-6);
+  }
+
+  .hero-side {
+    margin-bottom: var(--s-3);
+  }
+
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-lede {
+    margin-top: var(--s-2);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  .topics,
   .home-grid {
-    padding-top: var(--s-8);
+    padding-top: var(--s-9);
+  }
+
+  .home-h2 {
+    font-size: var(--fs-h2);
+  }
+
+  /* 주제: 한 줄에 하나, 그림 112 왼쪽 + 이름·설명 오른쪽 */
+  .topic-grid {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+    margin-top: var(--s-4);
+  }
+
+  .topic-link {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s-4);
+  }
+
+  .topic-pic {
+    grid-row: 1 / 3;
+  }
+
+  .topic-name {
+    margin-top: 0;
+    font-size: var(--fs-body);
+  }
+
+  .topic-desc {
+    -webkit-line-clamp: 2;
+    margin-top: var(--s-1);
+    font-size: var(--fs-ui);
+    line-height: 1.5;
+  }
+
+  .topic-start {
+    display: none; /* 카드를 누르면 그 주제 목록으로 간다 */
   }
 
   /* 탭은 한 줄로 두고 옆으로 민다 */
@@ -2272,9 +2420,7 @@ body.pal-open {
   }
 
   /* 폰의 메타 줄: 연도를 뗀 날짜(09.30), 꼬리표는 숨긴다. 갈래·날짜·그날의 숫자가 한 줄에 들어가야 한다 */
-  .row-meta .d-full,
-  .row-meta .row-tag,
-  .row-meta .row-tag + i {
+  .row-meta .d-full {
     display: none;
   }
 

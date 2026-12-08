@@ -94,6 +94,39 @@ window.SEOK = {
     },
   ],
 
+  /* 홈의 주제 카드와 분류 탭. 분류(cats)를 사람이 찾는 갈래 넷으로 묶는다.
+     cats  : 이 주제에 드는 분류 key들. 글 수는 여기서 자동으로 센다
+     start : "처음부터 읽기"가 여는 글
+     cover : 카드 그림(썸네일 경로. 다크 벌은 assets/thumbs/dark/에서 자동으로)
+     예전 주소 ?cat=dft 같은 분류 key는 그 분류가 든 주제로 바뀐다.
+     EValue(evalue·battery)는 끝난 프로젝트라 주제에서 뺐다(2026-12-08). 글은 '전체'에만 나온다 */
+  groups: [
+    {
+      key: "research",
+      label: "연구",
+      cats: ["dft", "paper"],
+      start: "dft-explained",
+      cover: "assets/thumbs/dft-practice-5.webp",
+      desc: "배터리 양극재를 계산하는 법을 처음부터 배우고, 그 방법으로 진행 중인 연구를 적습니다.",
+    },
+    {
+      key: "cheotjan",
+      label: "첫잔",
+      cats: ["cheotjan"],
+      start: "cheotjan-score-60",
+      cover: "assets/thumbs/cheotjan-apk-103mb.webp",
+      desc: "위스키를 처음 마시는 사람을 위한 기록 앱을 만든 일지입니다. 그날 정한 것과 지운 것을 남겼습니다.",
+    },
+    {
+      key: "homeserver",
+      label: "Home Server",
+      cats: ["homeserver"],
+      start: "home-server-tunnel",
+      cover: "assets/thumbs/home-server-tunnel.webp",
+      desc: "집 미니PC를 서버로 만들고, 첫잔의 서버를 클라우드에서 집으로 옮기는 과정입니다.",
+    },
+  ],
+
   posts: [
     {
       slug: "home-server-tunnel",

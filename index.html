@@ -7,18 +7,18 @@
     <title>Seok Lab — 바닥부터 배우자</title>
     <meta
       name="description"
-      content="바닥부터 배우는 Seok의 블로그. 배터리 재료의 DFT 계산, 중고 전기차 시세 도구 EValue, 위스키 기록 앱 첫잔, 집 미니PC 서버를 만든 기록."
+      content="바닥부터 배우는 Seok의 블로그. 배터리 재료의 DFT 계산, 위스키 기록 앱 첫잔, 집 미니PC 서버를 만든 기록."
     />
     <meta property="og:title" content="Seok Lab — 바닥부터 배우자" />
     <meta
       property="og:description"
-      content="배터리 재료의 DFT 계산과 EValue·첫잔 개발. 그날 나온 숫자 그대로 남긴 연구 노트와 개발 일지."
+      content="배터리 재료의 DFT 계산, 위스키 기록 앱 첫잔, 집 미니PC 서버. 바닥부터 배우며 남긴 연구 노트와 개발 일지."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://blog.seoklabs.com/assets/og.jpg" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="assets/blog.css?v=85b04667" />
+    <link rel="stylesheet" href="assets/blog.css?v=014ef6b6" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
   </head>
   <body class="home">
@@ -28,30 +28,47 @@
           <img class="avatar-sm" src="assets/profile.png" alt="" width="30" height="30" />
           Seok Lab
         </a>
-        <nav class="site-nav"><a href="https://github.com/Seok05">GitHub</a></nav>
+        <nav class="site-nav"><a href="about">소개</a><a href="https://github.com/Seok05">GitHub</a></nav>
       </div>
     </header>
 
     <main>
-      <!-- 홈: 왼쪽 소개 카드(정적) + 오른쪽 분류 탭·글 목록(site.js가 posts.js로 채운다). 디자인 기준은 DESIGN.md -->
-      <div class="home-grid">
-        <aside class="profile" aria-label="소개">
+      <!-- 홈: 소개(히어로) → 주제 카드 넷 → 모든 글(왼쪽 탭, 오른쪽 목록). 주제·목록은 site.js가 posts.js로 채운다.
+           탭은 목록 안의 글만 거르고 위의 소개·카드는 그대로 둔다(?cat=<주제>). 디자인 기준은 DESIGN.md -->
+      <section class="hero" aria-label="소개">
+        <div class="hero-side">
           <img class="profile-pic" src="assets/profile.png" alt="" width="384" height="384" fetchpriority="high" />
-          <div class="profile-text">
-            <h1 class="profile-name">Seok</h1>
-            <p class="profile-tagline">바닥부터 배우자</p>
+          <div class="hero-id">
+            <p class="profile-name">Seok</p>
+            <p class="profile-bio">연구하면서 일하는 사람</p>
           </div>
-          <p class="profile-bio">연구하면서 일하는 사람</p>
           <nav class="profile-links" aria-label="바깥 링크">
+            <a href="about">소개</a>
             <a href="https://github.com/Seok05">GitHub</a>
             <a href="https://orcid.org/0009-0000-7027-4638">ORCID</a>
             <a href="feed.xml">RSS</a>
           </nav>
-          <!-- 처음이라면: 갈래마다 1편. site.js가 posts.js에서 뽑아 채운다 -->
-          <div class="profile-start" hidden></div>
-        </aside>
+        </div>
+        <div class="hero-main">
+          <h1 class="hero-title">바닥부터 배우자</h1>
+          <p class="hero-lede">
+            배터리 재료를 원자 단위로 계산하는 연구자입니다. 개발자는 아니지만 AI와 함께 앱과 서버를 직접 만들고,
+            만들면서 배운 것을 적습니다.
+          </p>
+        </div>
+      </section>
 
-        <!-- 분류 탭 + 글 목록. 탭은 목록 안의 글만 거르고 틀은 그대로 둔다(?cat=<key>) -->
+      <section class="topics" aria-labelledby="topics-h">
+        <h2 class="home-h2" id="topics-h">주제</h2>
+        <div class="topic-grid"></div>
+      </section>
+
+      <div class="home-grid" id="posts">
+        <aside class="list-side">
+          <h2 class="home-h2">모든 글</h2>
+          <p class="list-sum"></p>
+          <nav class="tabs" aria-label="분류"></nav>
+        </aside>
         <section class="home-main" id="home" aria-label="글 목록">
           <noscript>
             <p>
@@ -69,6 +86,7 @@
         <p class="foot-copy">© 2026 Seok Lab · 바닥부터 배우자</p>
         <nav class="foot-nav" aria-label="바닥 메뉴">
           <a href="./">글</a>
+          <a href="about">소개</a>
           <a href="./feed.xml">RSS</a>
           <a href="https://github.com/Seok05">GitHub</a>
         </nav>
@@ -76,7 +94,7 @@
       </div>
     </footer>
 
-    <script src="assets/posts.js?v=8420372d"></script>
-    <script src="assets/site.js?v=d2b4ef11"></script>
+    <script src="assets/posts.js?v=450ffaf7"></script>
+    <script src="assets/site.js?v=314327c9"></script>
   </body>
 </html>

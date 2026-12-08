@@ -11,7 +11,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, Polygon, FancyArrowPatch, Ellipse, RegularPolygon
+from matplotlib.patches import Circle, Polygon, FancyArrowPatch, Ellipse, RegularPolygon, FancyBboxPatch
 from matplotlib.colors import to_rgb
 from PIL import Image
 
@@ -682,10 +682,46 @@ def dft_practice_13():
         fill(y, 4.0 + rng.uniform(0, 0.3), 8.7, 0.35, 1.0, grey)
     save(fig, "dft-practice-13")
 
+# ── Home Server [1] 집 안 미니PC가 Cloudflare로 먼저 연결을 연다. 밖에서 공유기로 들어오는 길(포트포워딩)은 막힘 ──
+def home_server_tunnel():
+    fig, ax = canvas()
+    wall = mix(INK, 0.55)
+    # 집: 벽 + 지붕(선만)
+    ax.add_patch(Polygon([(110, 130), (610, 130), (610, 470), (110, 470)], closed=True, fill=False, ec=wall, lw=7, joinstyle="round", zorder=2))
+    ax.add_patch(Polygon([(70, 455), (360, 670), (650, 455)], closed=False, fill=False, ec=wall, lw=7, joinstyle="round", capstyle="round", zorder=2))
+    # 미니PC: 납작한 상자 + 초록 불
+    ax.add_patch(FancyBboxPatch((180, 190), 210, 90, boxstyle="round,pad=0,rounding_size=16", color=mix(INK, 0.08), zorder=4, lw=0))
+    ax.add_patch(FancyBboxPatch((180, 190), 210, 14, boxstyle="round,pad=0,rounding_size=7", color=mix(INK, 0.35), zorder=4.5, lw=0))
+    ax.add_patch(Circle((360, 245), 9, color="#3fb950", zorder=5, lw=0))
+    # 공유기: 작은 상자 + 안테나 둘
+    ax.add_patch(FancyBboxPatch((450, 190), 120, 52, boxstyle="round,pad=0,rounding_size=10", color=mix(INK, 0.3), zorder=4, lw=0))
+    for x in (475, 545):
+        ax.plot([x, x], [242, 300], color=mix(INK, 0.3), lw=7, solid_capstyle="round", zorder=4)
+    # 밖에서 공유기로 들어오는 길: 회색 점선 + ×
+    ax.plot([1150, 690], [215, 215], color=GRAPH, lw=6, ls=(0, (2, 2.5)), zorder=3, solid_capstyle="round")
+    ax.add_patch(FancyArrowPatch((700, 215), (640, 215), arrowstyle="simple,head_length=20,head_width=24,tail_width=1", color=GRAPH, zorder=3, lw=0))
+    for d in (1, -1):
+        ax.plot([735, 795], [185 * 1 + (0 if d > 0 else 60), 245 - (0 if d > 0 else 60)], color=WARM, lw=9, solid_capstyle="round", zorder=6)
+    # 미니PC → 구름: 안에서 먼저 여는 파란 길(지붕 위로 나간다)
+    t = np.linspace(0, 1, 80)
+    xs = 285 + t * (930 - 285)
+    ys = 290 + 330 * np.sin(t * np.pi * 0.62) - 40 * t
+    ax.plot(xs, ys, color=INDIGO, lw=9, zorder=5, solid_capstyle="round")
+    ax.add_patch(FancyArrowPatch((xs[-6], ys[-6]), (xs[-1] + 18, ys[-1] - 10), arrowstyle="simple,head_length=30,head_width=36,tail_width=1", color=INDIGO, zorder=6, lw=0))
+    # 구름
+    for (cx, cy, r) in ((1060, 520, 105), (1140, 570, 80), (975, 565, 75), (1130, 470, 70)):
+        ax.add_patch(Circle((cx, cy), r, color=HILITE, zorder=7, lw=0))
+        ax.add_patch(Circle((cx, cy), r, fill=False, ec=mix(INDIGO, 0.55), lw=2.5, zorder=6.9))
+    ax.add_patch(Polygon([(975, 470), (1140, 470), (1140, 565), (975, 565)], closed=True, color=HILITE, zorder=7.1, lw=0))
+    # 구름 안 자물쇠(HTTPS)
+    ax.add_patch(FancyBboxPatch((1025, 480), 70, 55, boxstyle="round,pad=0,rounding_size=8", color=INDIGO, zorder=8, lw=0))
+    ax.add_patch(Circle((1060, 540), 20, fill=False, ec=INDIGO, lw=8, zorder=7.9))
+    save(fig, "home-server-tunnel")
+
 
 ALL = [dft_explained, first_dft_run, dft_theory_2, dft_practice_2, dft_theory_3, dft_practice_3, paper_1,
        dft_practice_4, dft_practice_5, dft_practice_6, laptop_to_server, dft_practice_7, dft_practice_8,
-       dft_practice_9, dft_practice_10, dft_practice_11, dft_practice_12, research_1, research_2, research_3, research_4, dft_practice_13]
+       dft_practice_9, dft_practice_10, dft_practice_11, dft_practice_12, research_1, research_2, research_3, research_4, dft_practice_13, home_server_tunnel]
 
 if __name__ == "__main__":
     # 함수 이름을 주면 그 그림만 다시 그린다 (예: ... dft_practice_10). --theme=light|dark 로 한 벌만

@@ -54,7 +54,7 @@ ${items}
 );
 
 /* ── sitemap.xml ── */
-const urls = [`  <url><loc>${SITE}/</loc><lastmod>${posts[0].date.replace(/\./g, "-")}</lastmod></url>`].concat(
+const urls = [`  <url><loc>${SITE}/</loc><lastmod>${posts[0].date.replace(/\./g, "-")}</lastmod></url>`, `  <url><loc>${SITE}/about</loc></url>`].concat(
   posts.map(
     (p) => `  <url><loc>${SITE}/posts/${p.slug}</loc><lastmod>${p.date.replace(/\./g, "-")}</lastmod></url>`
   )
@@ -80,7 +80,7 @@ const ASSETS = ["blog.css", "site.js", "posts.js"];
 const ver = Object.fromEntries(
   ASSETS.map((f) => [f, createHash("sha1").update(readFileSync(join(root, "assets", f))).digest("hex").slice(0, 8)])
 );
-const htmlFiles = ["index.html", "404.html"].concat(
+const htmlFiles = ["index.html", "404.html", "about.html"].concat(
   readdirSync(join(root, "posts"))
     .filter((f) => f.endsWith(".html"))
     .map((f) => join("posts", f))

@@ -234,6 +234,27 @@
     counts[p.cat] = (counts[p.cat] || 0) + 1;
   });
 
+  // 주제(groups): 분류 여럿을 사람이 찾는 갈래 하나로 묶는다. 없으면 분류마다 주제 하나
+  var GROUPS = D.groups && D.groups.length
+    ? D.groups
+    : cats.map(function (c) {
+        return { key: c.key, label: c.mark || c.name, cats: [c.key], desc: c.desc };
+      });
+  function groupByKey(key) {
+    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].key === key) return GROUPS[i];
+    return null;
+  }
+  // 분류 key → 주제 key. 어느 주제에도 없으면 ""
+  function groupOf(catKey) {
+    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].cats.indexOf(catKey) >= 0) return GROUPS[i].key;
+    return "";
+  }
+  var gcounts = {};
+  posts.forEach(function (p) {
+    var g = groupOf(p.cat);
+    if (g) gcounts[g] = (gcounts[g] || 0) + 1;
+  });
+
   var params = new URLSearchParams(location.search);
 
   var current = null;
@@ -290,7 +311,11 @@
   }
   var nav = document.querySelector(".site-nav");
   if (nav) {
-    nav.innerHTML = '<a href="' + GITHUB + '">GitHub</a>'; // 홈으로 가는 길은 로고가 맡는다
+    // 홈으로 가는 길은 로고가 맡는다. 메뉴는 소개 · GitHub
+    var onAbout = /\/about(\.html)?\/?$/.test(location.pathname);
+    nav.innerHTML =
+      '<a href="' + root + 'about"' + (onAbout ? ' class="on" aria-current="page"' : "") + ">소개</a>" +
+      '<a href="' + GITHUB + '">GitHub</a>';
 
     var isMac = /Mac|iP(hone|ad|od)/.test(navigator.platform || "");
     var sbtn = el("button", "icon-btn search-btn", ICONS.search + "<kbd>" + (isMac ? "⌘K" : "Ctrl K") + "</kbd>");
@@ -349,6 +374,7 @@
       '<p class="foot-copy">© ' + new Date().getFullYear() + " Seok Lab · 바닥부터 배우자</p>" +
       '<nav class="foot-nav" aria-label="바닥 메뉴">' +
       '<a href="' + root + '">글</a>' +
+      '<a href="' + root + 'about">소개</a>' +
       '<a href="' + root + 'feed.xml">RSS</a>' +
       '<a href="' + GITHUB + '">GitHub</a></nav>' +
       '<p class="foot-note"' + (footNote ? "" : " hidden") + ">" + footNote +
@@ -380,23 +406,18 @@
     { passive: true }
   );
 
-  /* ── 홈: 소개(정적) → 분류 탭 → 글 목록 ──────────────────
-     탭은 목록 안의 글만 거른다. 소개·탭 자리·줄 모양·순서(최신순)는 어느 탭에서도 같고,
+  /* ── 홈: 소개(히어로) → 주제 카드 → 모든 글 ──────────────
+     탭은 목록 안의 글만 거른다. 히어로·카드·탭 자리·줄 모양·순서(최신순)는 어느 탭에서도 같고,
      페이지를 다시 불러오지 않는다. 주소의 ?cat=만 바꿔 두어서 새로고침·공유·뒤로 가기에도 그대로다 */
   // 목록 한 줄: 왼쪽에 메타·제목·요약, 오른쪽에 썸네일.
-  // 시리즈 글은 접두어를 메타로 내린다: 메타 "DFT 실습 9 · 복습 · 2026.09.28", 제목은 본 제목만.
-  // 시리즈 표기에 분류 이름이 들어 있으므로 분류를 따로 반복하지 않는다. 시리즈가 아니면 "EValue · 날짜"
+  // 메타는 "시리즈 번호 · 날짜" 둘뿐(꼬리표 tag는 데이터에만 남긴다). 시리즈가 아니면 "EValue · 날짜".
   function row(p) {
     var c = catOf(p.cat);
     var st = seriesTag(p);
     var meta = [esc(st || (c ? c.mark || c.name : p.cat))];
-    if (p.tag) meta.push('<span class="row-tag">' + esc(p.tag) + "</span>");
-    // 날짜는 폰에서 연도를 뗀 "09.30"으로(같은 해 글뿐이고, 메타 줄이 한 줄에 들어가야 한다)
     meta.push(
       '<time datetime="' + isoDate(p.date) + '"><span class="d-full">' + p.date + '</span><span class="d-short">' + shortDate(p.date) + "</span></time>"
     );
-    // 그날의 숫자: 그 글에서 나온 값 하나(posts.js의 figure). 요약이 아니라 "그날 무엇이 나왔나"
-    if (p.figure) meta.push('<b class="row-fig">' + esc(p.figure) + "</b>");
     return (
       '<a class="post-row" href="' + href(p) + '">' +
       '<span class="row-text">' +
@@ -410,7 +431,6 @@
   }
 
   if (isIndex) {
-    // 소개 카드의 이름·문구도 posts.js의 site.author에서(index.html에 박힌 것은 예비)
     if (SITE.author) {
       var pName = document.querySelector(".profile-name");
       var pBio = document.querySelector(".profile-bio");
@@ -419,33 +439,74 @@
     }
     var homeEl = document.getElementById("home");
     var baseTitle = document.title;
-    var tabItems = [{ key: "", label: "전체", n: posts.length }].concat(
-      cats.map(function (c) {
-        return { key: c.key, label: c.mark || c.name, n: counts[c.key] || 0 };
-      })
-    );
-    homeEl.innerHTML =
-      '<nav class="tabs" aria-label="분류">' +
-      tabItems
-        .map(function (t) {
+    var bySlug = {};
+    posts.forEach(function (p) {
+      bySlug[p.slug] = p;
+    });
+
+    // 주제마다 글 수. 글이 없는 주제는 카드도 탭도 만들지 않는다
+    var liveGroups = GROUPS.filter(function (g) {
+      return (gcounts[g.key] || 0) > 0;
+    });
+
+    /* 주제 카드: 그림·이름(글 수)·설명 → 그 주제 탭, "처음부터 읽기" → 1편 */
+    var grid = document.querySelector(".topic-grid");
+    if (grid) {
+      grid.innerHTML = liveGroups
+        .map(function (g) {
+          var first = bySlug[g.start];
+          var light = g.cover ? root + g.cover : "";
+          var dark = g.cover ? root + g.cover.replace(/^assets\/thumbs\//, "assets/thumbs/dark/") : "";
           return (
-            '<a href="' + root + (t.key ? "?cat=" + t.key : "") + '" data-cat="' + t.key + '">' +
-            esc(t.label) + ' <span class="n">' + t.n + "</span></a>"
+            '<div class="topic">' +
+            '<a class="topic-link" href="' + root + "?cat=" + g.key + '#posts" data-cat="' + g.key + '">' +
+            (g.cover
+              ? '<span class="thumb topic-pic"><img src="' + (isDark() ? dark : light) + '" data-light="' + light + '" data-dark="' + dark +
+                '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.getAttribute(\'data-light\')"></span>'
+              : "") +
+            '<span class="topic-name">' + esc(g.label) + ' <span class="n">' + gcounts[g.key] + "편</span></span>" +
+            '<span class="topic-desc">' + esc(g.desc) + "</span>" +
+            "</a>" +
+            (first
+              ? '<a class="topic-start" href="' + href(first) + '"><span class="go">처음부터 읽기</span>' +
+                '<span class="t">' + esc(seriesTag(first) ? bareTitle(first.title) : first.title) + "</span></a>"
+              : "") +
+            "</div>"
           );
         })
-        .join("") +
-      "</nav>" +
+        .join("");
+    }
+
+    /* 모든 글: 왼쪽(폰은 위) 탭 + 목록 */
+    var tabItems = [{ key: "", label: "전체", n: posts.length }].concat(
+      liveGroups.map(function (g) {
+        return { key: g.key, label: g.label, n: gcounts[g.key] };
+      })
+    );
+    var tabBar = document.querySelector(".tabs");
+    var sum = document.querySelector(".list-sum");
+    if (sum) sum.textContent = posts.length + "편 · 최신순";
+    tabBar.innerHTML = tabItems
+      .map(function (t) {
+        return (
+          '<a href="' + root + (t.key ? "?cat=" + t.key : "") + '" data-cat="' + t.key + '">' +
+          '<span class="lbl">' + esc(t.label) + '</span> <span class="n">' + t.n + "</span></a>"
+        );
+      })
+      .join("");
+    homeEl.innerHTML =
       '<ul class="post-list">' +
       posts
         .map(function (p) {
-          return '<li data-cat="' + esc(p.cat) + '">' + row(p) + "</li>";
+          return '<li data-cat="' + esc(groupOf(p.cat)) + '">' + row(p) + "</li>";
         })
         .join("") +
       "</ul>" +
+      '<p class="list-empty" hidden>아직 글이 없습니다.</p>' +
       '<p class="list-more" hidden><button type="button" class="btn" data-more>더 보기 <span class="n"></span></button></p>';
 
     // 처음엔 12편만. "더 보기"를 누르면 전부 보이고, 그 상태는 이 탭(브라우저 탭)이 살아 있는 동안 남아서
-    // 글을 읽고 뒤로 와도 펼쳐진 채다(브라우저의 스크롤 복원이 맞아야 한다). 탭마다 그 분류의 첫 12편
+    // 글을 읽고 뒤로 와도 펼쳐진 채다(브라우저의 스크롤 복원이 맞아야 한다). 탭마다 그 주제의 첫 12편
     var PAGE = 12;
     var expanded = false;
     try {
@@ -453,12 +514,12 @@
     } catch (e) {}
     var moreWrap = homeEl.querySelector(".list-more");
     var moreBtn = moreWrap.querySelector("[data-more]");
-    var tabBar = homeEl.querySelector(".tabs");
+    var emptyEl = homeEl.querySelector(".list-empty");
     var rows = homeEl.querySelectorAll(".post-list > li");
     var curKey = "";
     var filterTo = function (key) {
-      var c = key ? catOf(key) : null;
-      if (!c) key = "";
+      var g = key ? groupByKey(key) : null;
+      if (!g) key = "";
       curKey = key;
       Array.prototype.forEach.call(tabBar.children, function (a) {
         var on = a.getAttribute("data-cat") === key;
@@ -478,7 +539,8 @@
       var rest = matched - shown;
       moreBtn.querySelector(".n").textContent = rest + "편";
       moreWrap.hidden = rest === 0;
-      document.title = c ? c.name + " · Seok Lab" : baseTitle;
+      emptyEl.hidden = matched > 0;
+      document.title = g ? g.label + " · Seok Lab" : baseTitle;
       return key;
     };
     moreBtn.addEventListener("click", function () {
@@ -489,12 +551,19 @@
       filterTo(curKey);
     });
     var urlFor = function (key) {
-      return location.pathname + (key ? "?cat=" + key : "");
+      return location.pathname + (key ? "?cat=" + key : "") + location.hash;
     };
 
-    // 처음 열 때: ?cat=만 읽는다. 예전 주소(?view=all, &track=)는 같은 화면의 깨끗한 주소로 바꿔 둔다
-    var startKey = filterTo(params.get("cat") || "");
+    // 처음 열 때: ?cat=만 읽는다. 예전 분류 key(?cat=dft·paper·battery)는 그 분류가 든 주제로,
+    // 예전 주소(?view=all, &track=)는 같은 화면의 깨끗한 주소로 바꿔 둔다
+    var asked = params.get("cat") || "";
+    var startKey = filterTo(groupByKey(asked) ? asked : groupOf(asked) || "");
     if (location.search !== (startKey ? "?cat=" + startKey : "")) history.replaceState(null, "", urlFor(startKey));
+    // 주제를 고른 주소로 처음 열면 목록으로 내려간다(히어로·카드는 숨기지 않는다)
+    if (startKey && !location.hash) {
+      var postsEl = document.getElementById("posts");
+      if (postsEl) postsEl.scrollIntoView();
+    }
 
     // 좁은 화면에서 탭 줄이 옆으로 밀릴 때, 고른 탭이 가려져 있으면 보이는 곳으로 옮긴다
     var onTab = tabBar.querySelector(".on");
@@ -504,57 +573,26 @@
       if (tabBox.right > barBox.right || tabBox.left < barBox.left) tabBar.scrollLeft += tabBox.left - barBox.left - 24;
     }
 
+    var plainClick = function (e) {
+      return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey; // 새 탭으로 열기는 그대로 둔다
+    };
     tabBar.addEventListener("click", function (e) {
       var a = e.target.closest("a[data-cat]");
-      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 새 탭으로 열기는 그대로 둔다
+      if (!a || !plainClick(e)) return;
       e.preventDefault();
-      history.replaceState(null, "", urlFor(filterTo(a.getAttribute("data-cat"))));
+      history.replaceState(null, "", location.pathname + (filterTo(a.getAttribute("data-cat")) ? "?cat=" + curKey : ""));
     });
-
-    // 처음이라면: 글이 2편 이상인 갈래(DFT 이론·DFT 실습·첫잔)의 1편. 분류 순서, 그 안에서는 읽는 순서로 처음 나온 갈래 순.
-    // 소개 카드 안에 그린다. 탭과 무관하게 늘 같은 자리
-    var starts = [];
-    cats.forEach(function (c) {
-      var seen = {};
-      var order = [];
-      posts
-        .filter(function (p) {
-          return p.cat === c.key && p.series;
-        })
-        .sort(byOrder)
-        .forEach(function (p) {
-          var m = /^(.+?)\s\[(\d+)\]\s—\s/.exec(p.title);
-          if (!m) return;
-          var n = parseInt(m[2], 10);
-          if (!seen[m[1]]) {
-            seen[m[1]] = { label: m[1], count: 0, n: n, post: p };
-            order.push(m[1]);
-          }
-          var t = seen[m[1]];
-          t.count++;
-          if (n < t.n) {
-            t.n = n;
-            t.post = p;
-          }
-        });
-      order.forEach(function (k) {
-        if (seen[k].count >= 2) starts.push(seen[k]);
+    // 주제 카드: 그 탭을 고르고 목록으로 내려간다(페이지를 다시 불러오지 않는다)
+    if (grid) {
+      grid.addEventListener("click", function (e) {
+        var a = e.target.closest("a.topic-link");
+        if (!a || !plainClick(e)) return;
+        e.preventDefault();
+        var k = filterTo(a.getAttribute("data-cat"));
+        history.replaceState(null, "", location.pathname + (k ? "?cat=" + k : ""));
+        var postsEl2 = document.getElementById("posts");
+        if (postsEl2) postsEl2.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
-    });
-    var startEl = document.querySelector(".profile-start");
-    if (startEl && starts.length) {
-      startEl.innerHTML =
-        '<p class="side-title">처음이라면</p><ul>' +
-        starts
-          .map(function (t) {
-            return (
-              '<li><a href="' + href(t.post) + '"><span class="n">' + esc(t.label + " " + t.n) + "</span>" +
-              '<span class="t">' + esc(bareTitle(t.post.title)) + "</span></a></li>"
-            );
-          })
-          .join("") +
-        "</ul>";
-      startEl.hidden = false;
     }
   }
 
@@ -588,7 +626,7 @@
       acard.innerHTML =
         '<img src="' + root + 'assets/profile.png" alt="" width="48" height="48">' +
         '<div><p class="who">' + esc(SITE.author.name) + "</p><p>" + esc(SITE.author.bio) +
-        (ac ? ' <a href="' + root + "?cat=" + current.cat + '">' + esc(ac.mark || ac.name) + " 글 더 보기</a>" : "") +
+        (ac ? ' <a href="' + root + "?cat=" + (groupOf(current.cat) || current.cat) + '#posts">' + esc((groupByKey(groupOf(current.cat)) || {}).label || ac.mark || ac.name) + " 글 더 보기</a>" : "") +
         "</p></div>";
     }
 
@@ -620,7 +658,7 @@
       strip.className = "series-strip";
       strip.setAttribute("aria-label", "시리즈");
       strip.innerHTML =
-        '<a class="ss-name" href="' + root + "?cat=" + current.cat + '">' + esc(c ? c.name : current.cat) + "</a>" +
+        '<a class="ss-name" href="' + root + "?cat=" + (groupOf(current.cat) || current.cat) + '#posts">' + esc(c ? c.name : current.cat) + "</a>" +
         '<span class="ss-pos">' + (pos + 1) + " / " + chain.length + "</span>" +
         '<span class="ss-links">' +
         (pos > 0 ? '<a href="' + chain[pos - 1].slug + '" aria-label="이전 편">←</a>' : '<span class="dim">←</span>') +
@@ -686,7 +724,8 @@
       a.setAttribute("aria-label", "이 소제목으로 바로 가는 링크");
       h.appendChild(a);
     });
-    var h2s = heads.filter(function (h) {
+    var noToc = article.classList.contains("about"); // 소개 페이지는 목차를 달지 않는다
+    var h2s = noToc ? [] : heads.filter(function (h) {
       return h.tagName === "H2";
     });
     if (h2s.length >= 2 && layout) {

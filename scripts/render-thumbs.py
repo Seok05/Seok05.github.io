@@ -5,7 +5,7 @@
 사용: python3 scripts/render-thumbs.py [assets/shots] [assets/thumbs] [slug …]
 
 규칙(PLAN.md 4.5):
-  phone   480×1040 폰 화면. 캔버스 가운데, 폭 46%, 위 12%에서 시작해 아래로 잘린다. 프레임 #1c1f24
+  phone   480×1040 폰 화면. 캔버스 가운데, 폭 62%, 위 8%에서 시작해 아래로 잘린다(앱 제목과 첫 카드가 192px 목록에서도 읽히게). 프레임 #1c1f24
   browser 1200×750 브라우저 화면. 오른쪽 아래에 폭 80%, 오른쪽·아래로 6% 흘린다. 12px 바에 점 셋
   card    960×720 카드 그림. 가운데, 폭 80%, 위 12%에서 시작해 아래로 잘린다
   다크 벌에서도 화면 내용은 그대로(밝은 화면을 켠 기기로 읽힌다). 캔버스·프레임 선만 다크 토큰."""
@@ -45,7 +45,6 @@ SHOTS = {
     "theil-sen": ("browser", "evalue-trend-zoom.webp", 0),
     "sold-day-attribution": ("browser", "evalue-results.webp", 0),
     "battery-soh-range": ("browser", "evalue-report-battery.webp", 0),
-    "home-server-tunnel": ("card", "home-server-tunnel-route.webp", 0),
 }
 
 
@@ -75,14 +74,14 @@ def paste_clipped(canvas, im, xy, mask=None):
 
 
 def draw_phone(canvas, shot, y0, t):
-    w = round(CW * 0.46)
+    w = round(CW * 0.62)
     pad = round(w * 0.026)
     r_out, r_in = round(w * 0.14), round(w * 0.11)
     screen_w = w - 2 * pad
     screen = fit_width(shot, screen_w, y0)
     h = screen.height + 2 * pad
     x = (CW - w) // 2
-    y = round(CH * 0.12)
+    y = round(CH * 0.08)
     frame = rounded((w, h), r_out, t["phone"])
     ImageDraw.Draw(frame).rounded_rectangle([0, 0, w - 1, h - 1], radius=r_out, outline=t["phone_edge"], width=S)
     paste_clipped(canvas, frame, (x, y))
