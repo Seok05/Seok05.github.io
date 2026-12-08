@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(join(root, "assets/posts.js"), "utf8");
 const SEOK = new Function("window", src + "; return window.SEOK;")({});
 
-const SITE = (SEOK.site && SEOK.site.url) || "https://seok05.github.io";
+const SITE = (SEOK.site && SEOK.site.url) || "https://blog.seoklabs.com";
 const TITLE = (SEOK.site && SEOK.site.title) || "Seok Lab";
 const DESC = "연구하면서 개발하는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔 개발 기록.";
 

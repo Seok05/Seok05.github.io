@@ -1,6 +1,8 @@
-# Seok Lab 블로그 (seok05.github.io)
+# Seok Lab 블로그 (blog.seoklabs.com)
 
 빌드 도구 없는 순수 정적 HTML 블로그. GitHub Pages, `.nojekyll`.
+
+주소는 `https://blog.seoklabs.com`(2026-12-08부터, 저장소 `CNAME` 파일). DNS는 Cloudflare의 `blog` CNAME → `seok05.github.io`(프록시 끔). 예전 `seok05.github.io`는 GitHub이 새 주소로 넘겨 준다. 글·피드·사이트맵의 절대 주소는 새 주소로 쓴다.
 
 ## 구조
 

@@ -31,7 +31,7 @@ window.SEOK = {
      계정을 만들기 전까지는 방문 수집·조회수 표시가 조용히 꺼져 있다. */
   site: {
     title: "Seok Lab",
-    url: "https://seok05.github.io",
+    url: "https://blog.seoklabs.com",
     since: "2026.08.18",
     goatcounter: "seok05",
     // 홈의 소개 카드와 글 끝 작가 카드가 같이 읽는 문구. 여기 한 곳만 고친다

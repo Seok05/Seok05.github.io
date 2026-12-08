@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seok05.github.io/sitemap.xml
+Sitemap: https://blog.seoklabs.com/sitemap.xml

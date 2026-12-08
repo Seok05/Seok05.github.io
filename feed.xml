@@ -2,319 +2,319 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Seok Lab</title>
-    <link>https://seok05.github.io/</link>
+    <link>https://blog.seoklabs.com/</link>
     <description>연구하면서 개발하는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔 개발 기록.</description>
     <language>ko</language>
     <lastBuildDate>Fri, 16 Oct 2026 00:00:00 GMT</lastBuildDate>
-    <atom:link href="https://seok05.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://blog.seoklabs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>연구 [4] — 팔면체 하나의 늘어남이 격자 전체의 변형이 되기까지</title>
-      <link>https://seok05.github.io/posts/research-4.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/research-4.html</guid>
+      <link>https://blog.seoklabs.com/posts/research-4.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/research-4.html</guid>
       <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>Mn³⁺의 긴 축이 정렬하면 격자는 얀-텔러 이온 비율에 정비례해 늘어나고, 그 일을 하는 건 늘어남의 협동 성분뿐이었습니다. 늘어나는 방향을 원소 배열이 고르는지는 지금 시험하고 있어, 어디까지 알고 무엇이 남았는지 그대로 적었습니다.</description>
     </item>
     <item>
       <title>연구 [3] — 엔트로피가 아니라 얀-텔러 이온의 비율이었다: 늘어나는 것은 긴 결합 둘</title>
-      <link>https://seok05.github.io/posts/research-3.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/research-3.html</guid>
+      <link>https://blog.seoklabs.com/posts/research-3.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/research-3.html</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>얀-텔러 이온 비율이 같은 세 조성은 엔트로피와 이웃이 달라도 Mn–O 결합 길이가 0.006 Å 안에서 같았습니다. 비율을 바꾸면 긴 결합 둘만 움직이며 직선 하나를 따르고, 같은 셀 안 자리마다의 차이도 이웃 원소로는 설명되지 않았습니다.</description>
     </item>
     <item>
       <title>연구 [2] — 540만 가지 배열에서 1,034개의 팔면체로: 고르고, 거르고, 확정하는 법</title>
-      <link>https://seok05.github.io/posts/research-2.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/research-2.html</guid>
+      <link>https://blog.seoklabs.com/posts/research-2.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/research-2.html</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>얀-텔러 왜곡을 묻는 데 필요한 1,034개 팔면체 데이터를 CHGNet 선별과 DFT로 만든 과정입니다. 결합 길이와 표준 척도(Van Vleck, 면내 변형)로 무엇을 재는지, 출발 구조와 셀 크기의 흔적을 어떻게 시험했는지까지 정리했습니다.</description>
     </item>
     <item>
       <title>연구 [1] — 고엔트로피 양극재는 왜 얀-텔러를 누를까: 엔트로피인가, 얀-텔러 이온의 비율인가</title>
-      <link>https://seok05.github.io/posts/research-1.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/research-1.html</guid>
+      <link>https://blog.seoklabs.com/posts/research-1.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/research-1.html</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>고엔트로피 치환이 얀-텔러 왜곡을 누른다는 보고가 쌓이고, 문헌은 그 이유로 구성 엔트로피를 꼽습니다. 그런데 보고된 조성 14개를 같은 기준으로 다시 계산하면 엔트로피와 얀-텔러 이온 비율이 늘 함께 움직여 왔습니다. 두 변수를 떼어 놓은 조성 설계를 소개합니다.</description>
     </item>
     <item>
       <title>DFT 실습 [13] — 64원자 셀 180건 돌리기: 노드 세 종류로 8.7일</title>
-      <link>https://seok05.github.io/posts/dft-practice-13.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-13.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-13.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-13.html</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>고엔트로피 조성 여섯 개에서 고른 64원자 셀 180건을 클러스터 노드에 나눠 돌린 기록입니다. 노드 종류마다 속도가 얼마나 달랐는지, 1.5일로 잡았던 일정이 왜 8.7일이 됐는지 실제 실행 기록으로 적었습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [12] — Na₀.₇₅MnO₂는 안정한가: 모든 배치를 계산한 최종 판정</title>
-      <link>https://seok05.github.io/posts/dft-practice-12.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-12.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-12.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-12.html</guid>
       <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>Na가 4분의 1 빠진 Na₀.₇₅MnO₂는 안정한 상일까. 실습 [9]는 불안정하다고 했지만 같은 방법의 문헌 계산은 안정하다고 했습니다. Na 배열을 모든 셀 모양에서, 스핀 배치를 모든 방향 조합으로 계산하자 볼록 껍질보다 9.1 meV/화학식 아래의 안정 상으로 확정됐습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [11] — 기계학습 퍼텐셜 CHGNet 검증: 순위는 맞히고 차이는 절반으로</title>
-      <link>https://seok05.github.io/posts/dft-practice-11.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-11.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-11.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-11.html</guid>
       <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>원소가 네 가지 섞이면 배열의 경우의 수가 DFT로 다 계산할 수 없을 만큼 늘어납니다. 후보를 먼저 거를 기계학습 퍼텐셜 CHGNet을 DFT 결과와 맞대어 시험했습니다. 같은 조성 안의 배열 순위는 맞혔고(스피어만 0.92), 조성 사이의 에너지와 여러 자리에 퍼진 전하는 틀렸습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [10] — Mn 자리에 Ni 하나: Ni는 2+가 되고 Mn 둘이 반씩 산화됐다</title>
-      <link>https://seok05.github.io/posts/dft-practice-10.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-10.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-10.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-10.html</guid>
       <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>α-NaMnO₂의 Mn 넷 중 하나를 Ni로 바꿨습니다. Ni는 어느 출발점에서도 Ni²⁺가 됐고, 그만큼 빠진 전자 하나는 두 Mn에 반씩 나뉘었습니다. 얀-텔러 왜곡이 가수에 따라 연속적으로 변한다는 것과, 2차 이완이 준안정 상태에서 출발해 멈춘 사고와 해법도 적었습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [9] — α-NaMnO₂ 전압 계산 총정리: 계산 27개로 본 구조·자성·전압</title>
-      <link>https://seok05.github.io/posts/dft-practice-9.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-9.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-9.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-9.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>α-NaMnO₂에서 Na를 절반 뺄 때의 전압을 27개의 계산으로 따라간 복습용 총정리입니다. 계산 설정, 실험과의 구조 비교, 이웃 Mn⁴⁺ 수에 따른 얀-텔러 왜곡, 스핀 배치별 에너지, Na₀.₇₅MnO₂의 안정성 판정, 운영 규칙과 용어 정리를 모았습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [8] — 얀-텔러 왜곡은 이웃 Mn⁴⁺의 개수를 따랐다</title>
-      <link>https://seok05.github.io/posts/dft-practice-8.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-8.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-8.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-8.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>Mn³⁺의 얀-텔러 왜곡은 왜 Na를 빼면 약해질까. 이웃 Mn⁴⁺의 배치를 바꿔도 왜곡은 거의 같았고, 이웃 Mn⁴⁺를 0, 2, 4개로 늘리자 긴 결합이 2.436, 2.32, 2.24 Å로 짧아졌습니다. 전하 배치를 모두 계산하는 방법과 처음 계산한 볼록 껍질도 적었습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [7] — 스핀 배치 비교: Na를 빼기 전은 반강자성, 뺀 뒤는 강자성</title>
-      <link>https://seok05.github.io/posts/dft-practice-7.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-7.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-7.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-7.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>실습 [6]의 전압은 두 Mn의 스핀이 같은 방향이라는 가정으로 계산했습니다. 스핀 방향을 바꿔 보니 Na를 빼기 전 구조는 반강자성이, 뺀 구조는 강자성이 안정했고, 각 조성의 가장 낮은 상태끼리 비교한 전압은 2.42 V였습니다. Mn#1의 가수 판정과 첫 배열 열거까지.</description>
     </item>
     <item>
       <title>DFT 실습 [6] — Na 하나를 빼서 첫 전압을 얻었다: 2.40 V</title>
-      <link>https://seok05.github.io/posts/dft-practice-6.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-6.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-6.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-6.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>α-NaMnO₂에서 Na를 하나 빼고 Na 금속을 기준 전극으로 계산해 첫 전압 2.40 V를 얻었습니다. 초기 자기모멘트로 대칭을 깨서 두 Mn을 Mn³⁺와 Mn⁴⁺로 나누고, Mn⁴⁺에서 얀-텔러 왜곡이 사라지는 것과 Pulay 보정의 부호가 부피 변화를 따라 바뀌는 것을 확인했습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [5] — 실제 구조로 첫 이완 계산: MnO₆ 팔면체의 얀-텔러 왜곡</title>
-      <link>https://seok05.github.io/posts/dft-practice-5.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-5.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-5.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-5.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>손으로 만든 이상화 구조 대신 Materials Project에서 실제 NaMnO₂ 구조를 받아 왔습니다. 파이썬 버전 문제를 풀고 다형체 11개를 조회한 뒤 처음으로 이완 계산을 두 번 돌렸고, Mn–O 결합 여섯 개 중 둘만 긴 얀-텔러 왜곡(1.970 Å 넷, 2.436 Å 둘)을 확인했습니다.</description>
     </item>
     <item>
       <title>DFT 실습 [4] — GGA+U 첫 계산: U를 걸자 Mn 자기모멘트가 커졌다</title>
-      <link>https://seok05.github.io/posts/dft-practice-4.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-4.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-4.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-4.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>Mn d 오비탈에 U = 3.9 eV를 걸어 이론 [3]의 예측대로 d 전자가 Mn에 더 모이는지 확인했습니다. INCAR 여섯 줄로 Mn d 모멘트가 3.85에서 4.35 μB로 커졌고, GGA와 GGA+U의 총 에너지를 직접 비교하면 안 되는 이유도 4.5 eV 차이로 확인했습니다.</description>
     </item>
     <item>
       <title>첫잔 [11] — 배포를 두 번 했다: 지문이 둘로 갈라진 앱</title>
-      <link>https://seok05.github.io/posts/cheotjan-two-fingerprints.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-two-fingerprints.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-two-fingerprints.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-two-fingerprints.html</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>설치된 앱이 두 갈래입니다. 빌드 13~16과 17~21은 네이티브 지문이 다르고, 지금 트리는 아이콘 때문에 어느 쪽과도 맞지 않습니다. 한 번의 업데이트를 두 번 발행한 다섯 단계와, 이 춤을 언제까지 출지 정하지 않은 이야기.</description>
     </item>
     <item>
       <title>첫잔 [10] — 위스키, 처음이라면: 설명 대신 네 걸음</title>
-      <link>https://seok05.github.io/posts/cheotjan-first-steps.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-first-steps.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-first-steps.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-first-steps.html</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>용어 사전 35개를 만들었는데 처음 온 사람은 무엇을 찾아야 하는지 모릅니다. 사전은 찾아보는 것이고 안내는 순서대로 읽는 것이라 둘을 나눴습니다. 네 걸음, 본문에 용어를 풀지 않기, 처음 세 잔 동안만 뜨는 설명.</description>
     </item>
     <item>
       <title>첫잔 [9] — .gitignore 한 줄이 업데이트를 막은 날, 그리고 세 번째</title>
-      <link>https://seok05.github.io/posts/cheotjan-fingerprint.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-fingerprint.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-fingerprint.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-fingerprint.html</guid>
       <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>Expo의 OTA는 네이티브 지문이 같은 빌드에만 갑니다. 그 지문에 .gitignore, package.json의 scripts, 앱 아이콘이 들어간다는 걸 세 번 당하고서야 규칙으로 적었습니다.</description>
     </item>
     <item>
       <title>첫잔 [8] — 앱에 숫자를 적지 않기로 했다</title>
-      <link>https://seok05.github.io/posts/cheotjan-no-numbers.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-no-numbers.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-no-numbers.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-no-numbers.html</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>&quot;전체 629병 훑어보기&quot;라고 적었더니 그 문장이 우리 데이터의 한계를 드러내고 있었습니다. 결과 개수, 시드 총수, 산지 지도의 병 수까지 전부 지웠습니다. 세는 건 정렬에만 씁니다.</description>
     </item>
     <item>
       <title>첫잔 [7] — 로그인보다 어려운 회원 탈퇴</title>
-      <link>https://seok05.github.io/posts/cheotjan-delete-account.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-delete-account.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-delete-account.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-delete-account.html</guid>
       <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>카카오·Google·Apple 로그인은 반나절이면 붙습니다. 그 계정을 제대로 지우는 데는 하루가 걸렸습니다. 지우는 순서가 있고, 지우려면 로그인하는 순간에 미리 챙겨 둬야 하는 것이 있었습니다.</description>
     </item>
     <item>
       <title>첫잔 [6] — 잔량, 개봉일, 위시, 연령 확인을 지웠다</title>
-      <link>https://seok05.github.io/posts/cheotjan-things-removed.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-things-removed.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-things-removed.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-things-removed.html</guid>
       <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>시장조사가 요구한 필드들을 다 만들고 다 지웠습니다. 전부 사용자에게 숙제를 내는 칸이었습니다. 저장 목록은 내 위스키 하나로, 앱 안의 연령 확인은 스토어 등급으로.</description>
     </item>
     <item>
       <title>첫잔 [5] — &quot;아직 AI스럽다&quot;는 말을 듣고</title>
-      <link>https://seok05.github.io/posts/cheotjan-ai-smell.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-ai-smell.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-ai-smell.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-ai-smell.html</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>AI와 만든 앱을 보여줬더니 AI스럽다는 말이 돌아왔습니다. 그 말이 정확히 어디를 가리키는지 찾아 표지·부팅·홈을 다시 짰습니다. 같은 모티프 두 번, 설명이 붙은 버튼, 세 번 반복되는 같은 행.</description>
     </item>
     <item>
       <title>첫잔 [4] — APK가 103MB였다</title>
-      <link>https://seok05.github.io/posts/cheotjan-apk-103mb.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-apk-103mb.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-apk-103mb.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-apk-103mb.html</guid>
       <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>갤럭시에 보낼 첫 APK가 103MB였습니다. 첫 조치는 헛발질이었고, 진짜 원인은 아키텍처 네 개였습니다. 52MB를 해부한 뒤 병 그림을 줄이고 R8을 켰습니다.</description>
     </item>
     <item>
       <title>첫잔 [3] — 크롤링 대신 식약처: 수입신고 15만 건에서 위스키 504건</title>
-      <link>https://seok05.github.io/posts/cheotjan-mfds-504.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-mfds-504.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-mfds-504.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-mfds-504.html</guid>
       <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>명세에는 2,500종이라 적었는데 손으로 모은 건 464종이었습니다. 식약처 수입신고 15만 건에서 위스키 504건을 골라 시드와 맞춰 보니, 공식 데이터라도 붙이는 건 확률이라 자동으로 고치지 않기로 했습니다.</description>
     </item>
     <item>
       <title>첫잔 [2] — robots.txt를 안 보고 GS샵을 주력으로 썼다</title>
-      <link>https://seok05.github.io/posts/cheotjan-robots-gsshop.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-robots-gsshop.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-robots-gsshop.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-robots-gsshop.html</guid>
       <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>브랜드별 국내 위스키 소매가를 주는 무료·합법 피드는 없습니다. 단일 가격을 포기하고 밴드로 바꾸자 수확률이 세 배가 됐고, 그 과정에서 넘지 말아야 할 선을 두 번 밟을 뻔했습니다.</description>
     </item>
     <item>
       <title>첫잔 [1] — 60점은 &quot;무난&quot;이 아니었다</title>
-      <link>https://seok05.github.io/posts/cheotjan-score-60.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cheotjan-score-60.html</guid>
+      <link>https://blog.seoklabs.com/posts/cheotjan-score-60.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cheotjan-score-60.html</guid>
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
       <category>바이브코딩 · 첫잔</category>
       <description>위스키 기록 앱 첫잔의 첫날. 기획서에 적어 둔 &quot;60 무난 · 80 훌륭&quot;은 별 세 개를 100으로 환산한 숫자였습니다. Whiskybase의 실제 구간을 읽고 라벨을 형용사에서 행동으로 바꿨습니다.</description>
     </item>
     <item>
       <title>Paper [1] — GGA는 왜 산화 에너지를 틀리나: O₂ 보정과 금속별 U</title>
-      <link>https://seok05.github.io/posts/paper-1-wang2006.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/paper-1-wang2006.html</guid>
+      <link>https://blog.seoklabs.com/posts/paper-1-wang2006.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/paper-1-wang2006.html</guid>
       <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · Paper</category>
       <description>첫 논문 리뷰. GGA의 산화 에너지 오차가 왜 두 가지이고 서로를 가리는지, O₂당 1.36 eV 보정과 금속별 U를 어떻게 분리하고 정하고 검증하는지, 수치와 논증 구조, 저자들이 밝힌 한계까지 정리했습니다. (Wang, Maxisch &amp; Ceder, PRB 2006)</description>
     </item>
     <item>
       <title>DFT 실습 [3] — k점 수렴 테스트: 2×2×1에서는 다른 자기 상태로 수렴했다</title>
-      <link>https://seok05.github.io/posts/dft-practice-3.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-3.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-3.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-3.html</guid>
       <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>k점 격자 수렴 테스트의 기록입니다. 빈칸이 남은 스크립트를 그대로 실행한 실수, bash의 공백 문제, 제출 전 확인 습관, 그리고 2×2×1에서 자기모멘트가 12가 아니라 10.5로 나와 다른 전자 상태로 수렴한 결과까지 적었습니다.</description>
     </item>
     <item>
       <title>DFT 이론 [3] — GGA는 왜 전압을 1 V씩 틀리는가: +U 보정의 논리</title>
-      <link>https://seok05.github.io/posts/dft-theory-3.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-theory-3.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-theory-3.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-theory-3.html</guid>
       <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>표준 DFT의 전압 오차는 잡음이 아니라 한 방향의 계통 편향입니다. 국재화된 d 전자를 차별하는 오차의 정체, O₂ 분자의 별도 오차, 그리고 U=3.9 eV라는 숫자의 출처까지. Wang–Maxisch–Ceder (PRB 2006)를 공부하며 정리한 노트.</description>
     </item>
     <item>
       <title>DFT 실습 [2] — ENCUT 수렴 테스트: 폴더 여덟 개로 그린 첫 수렴 곡선</title>
-      <link>https://seok05.github.io/posts/dft-practice-2.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-practice-2.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-practice-2.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-practice-2.html</guid>
       <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>INCAR 열한 줄의 뜻, 계산 로그를 네 단계로 읽는 법, 그리고 for 반복문 하나로 ENCUT 여덟 값을 계산해 설정값을 감이 아니라 데이터로 정한 기록입니다. 기저가 부족해 에너지가 오히려 낮게 나오는 경우에 속지 않는 법도 배웠습니다.</description>
     </item>
     <item>
       <title>DFT 이론 [2] — 자기모멘트 12.0은 어떻게 Mn³⁺의 증명이 되는가</title>
-      <link>https://seok05.github.io/posts/dft-theory-2.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-theory-2.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-theory-2.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-theory-2.html</guid>
       <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>DFT에는 '산화수'라는 출력이 없습니다. 그런데 로그의 mag=11.9991 한 줄로 망간이 +3가임을 증명할 수 있습니다. 전하 장부, 결정장, 훈트 규칙, 반례표까지, 다섯 단계의 추리와 그것이 순환논법이 아닌 이유.</description>
     </item>
     <item>
       <title>DFT 실습 [1] — 맥북에서 인생 첫 계산까지, 89.5초의 기록</title>
-      <link>https://seok05.github.io/posts/first-dft-run.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/first-dft-run.html</guid>
+      <link>https://blog.seoklabs.com/posts/first-dft-run.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/first-dft-run.html</guid>
       <pubDate>Sun, 23 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>SSH 접속, 스케줄러 파악, POTCAR 라이브러리 정리, 입력 파일 4종, 그리고 로그 읽는 법까지. 계산재료과학의 '헬로 월드'를 처음부터 끝까지 직접 해 본 하루. 마지막 줄의 mag=12.0이 이 글의 하이라이트입니다.</description>
     </item>
     <item>
       <title>DFT 이론 [1] — 슈뢰딩거 방정식을 &quot;못 풀어서&quot; 만들어진 도구</title>
-      <link>https://seok05.github.io/posts/dft-explained.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/dft-explained.html</guid>
+      <link>https://blog.seoklabs.com/posts/dft-explained.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/dft-explained.html</guid>
       <pubDate>Sun, 23 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>원자 배치를 넣으면 에너지가 나오는 계산기. 왜 정면돌파가 불가능한 문제였는지, 밀도 하나로 어떻게 우회했는지, 입력 파일들이 이론의 어느 부품인지까지. 사전 지식 없이 읽히게 정리한 노트.</description>
     </item>
     <item>
       <title>배터리 건강, 왜 숫자 하나로 말하면 안 될까</title>
-      <link>https://seok05.github.io/posts/battery-soh-range.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/battery-soh-range.html</guid>
+      <link>https://blog.seoklabs.com/posts/battery-soh-range.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/battery-soh-range.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · 배터리</category>
       <description>중고 전기차에서 제일 궁금한 건 결국 배터리인데, 열화는 두 갈래로 오고 그중 절반은 기록에 안 남습니다. 실측을 모아 곡선을 맞춰 보고 알게 된 것들.</description>
     </item>
     <item>
       <title>데이터가 얕아도 그래프는 그린다 — 표현과 해석을 갈랐다</title>
-      <link>https://seok05.github.io/posts/graph-first.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/graph-first.html</guid>
+      <link>https://blog.seoklabs.com/posts/graph-first.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/graph-first.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>사업 · EValue</category>
       <description>&quot;데이터를 모으는 중입니다&quot;라는 문장은 사용자에게 빈 화면과 같습니다. 그림은 하루치여도 그리고, 추세를 말하는 문장만 표본이 감당할 때 붙이기로 했습니다.</description>
     </item>
     <item>
       <title>하루가 튀어도 흔들리지 않는 추세선 — Theil–Sen 회귀</title>
-      <link>https://seok05.github.io/posts/theil-sen.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/theil-sen.html</guid>
+      <link>https://blog.seoklabs.com/posts/theil-sen.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/theil-sen.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>사업 · EValue</category>
       <description>최소제곱법은 단 하루의 이상치에 기울기를 내줍니다. 모든 점쌍의 기울기 중앙값을 쓰는 방법을 배우고, 왜 이게 우리 데이터에 맞는지 테스트로 확인했습니다.</description>
     </item>
     <item>
       <title>&quot;적정가&quot;라는 단어를 버렸다</title>
-      <link>https://seok05.github.io/posts/price-band.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/price-band.html</guid>
+      <link>https://blog.seoklabs.com/posts/price-band.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/price-band.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>사업 · EValue</category>
       <description>숫자 하나를 내놓으면 사용자는 그것을 측정값으로 읽습니다. 우리는 감정평가사가 아니어서, 단일 값을 사분위 구간으로 바꾸고 라벨을 데이터가 보증하는 범위까지만 줄였습니다.</description>
     </item>
     <item>
       <title>표본이 부족할 때 무엇을 먼저 포기할까 — 폴백 사다리</title>
-      <link>https://seok05.github.io/posts/cohort-fallback.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/cohort-fallback.html</guid>
+      <link>https://blog.seoklabs.com/posts/cohort-fallback.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cohort-fallback.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>사업 · EValue</category>
       <description>같은 조건 매물이 3대뿐인 코호트에서 회귀는 의미가 없습니다. 정밀도를 단계적으로 포기하면서 그 사실을 화면에 드러내는 5단 구조를 만들었습니다.</description>
     </item>
     <item>
       <title>수집이 하루 빠지면 통계가 거짓말을 한다 — 소진일 귀속</title>
-      <link>https://seok05.github.io/posts/sold-day-attribution.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/sold-day-attribution.html</guid>
+      <link>https://blog.seoklabs.com/posts/sold-day-attribution.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/sold-day-attribution.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>사업 · EValue</category>
       <description>매물이 사라진 걸 발견한 날은 팔린 날이 아닙니다. 관측 공백을 어느 날로 귀속하느냐가 &quot;평균 며칠 만에 팔리는가&quot;를 한쪽으로 계속 밀어냅니다.</description>
     </item>
     <item>
       <title>노트북을 24시간 서버로 만들어 본 기록</title>
-      <link>https://seok05.github.io/posts/laptop-to-server.html</link>
-      <guid isPermaLink="true">https://seok05.github.io/posts/laptop-to-server.html</guid>
+      <link>https://blog.seoklabs.com/posts/laptop-to-server.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/laptop-to-server.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
       <category>사업 · EValue</category>
       <description>임시 터널의 주소는 매번 바뀌고, 회사 계정은 관리자 정책에 막히고, 홈 디렉터리는 root 소유였습니다. 고정 주소 하나를 얻기까지의 삽질과, 결국 배운 한 가지.</description>
