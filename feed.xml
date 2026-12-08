@@ -8,11 +8,11 @@
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://blog.seoklabs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Home Server [1] — 포트포워딩 없이 집 서버 연결하기</title>
+      <title>홈서버 [1] — 포트포워딩 없이 집 서버 연결하기</title>
       <link>https://blog.seoklabs.com/posts/home-server-tunnel</link>
       <guid isPermaLink="true">https://blog.seoklabs.com/posts/home-server-tunnel</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <category>Home Server</category>
+      <category>홈서버</category>
       <description>집 서버를 인터넷에 내놓는 기본 방법은 공유기 포트포워딩. 연 포트는 인터넷 전체에 열림. 그래서 미니PC가 Cloudflare로 먼저 연결을 열어 두는 터널로, 포트를 하나도 열지 않고 연결함.</description>
     </item>
     <item>

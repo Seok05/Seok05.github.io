@@ -682,7 +682,7 @@ def dft_practice_13():
         fill(y, 4.0 + rng.uniform(0, 0.3), 8.7, 0.35, 1.0, grey)
     save(fig, "dft-practice-13")
 
-# ── Home Server [1] 집 안 미니PC가 Cloudflare로 먼저 연결을 연다. 밖에서 공유기로 들어오는 길(포트포워딩)은 막힘 ──
+# ── 홈서버 [1] 집 안 미니PC가 Cloudflare로 먼저 연결을 연다. 밖에서 공유기로 들어오는 길(포트포워딩)은 막힘 ──
 def home_server_tunnel():
     fig, ax = canvas()
     wall = mix(INK, 0.55)

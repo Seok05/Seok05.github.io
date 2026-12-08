@@ -87,9 +87,9 @@ window.SEOK = {
     },
     {
       key: "homeserver",
-      mark: "Home Server",
+      mark: "홈서버",
       hue: 265,
-      name: "Home Server",
+      name: "홈서버",
       desc: "집 미니PC를 서버로 만들고, 클라우드에 있던 앱 서버를 집으로 옮기는 기록.",
     },
   ],
@@ -119,7 +119,7 @@ window.SEOK = {
     },
     {
       key: "homeserver",
-      label: "Home Server",
+      label: "홈서버",
       cats: ["homeserver"],
       start: "home-server-tunnel",
       cover: "assets/thumbs/home-server-tunnel.webp",
@@ -138,7 +138,7 @@ window.SEOK = {
       series: "homeserver",
       order: 1,
       related: ["laptop-to-server"],
-      title: "Home Server [1] — 포트포워딩 없이 집 서버 연결하기",
+      title: "홈서버 [1] — 포트포워딩 없이 집 서버 연결하기",
       blurb:
         "집 서버를 인터넷에 내놓는 기본 방법은 공유기 포트포워딩. 연 포트는 인터넷 전체에 열림. 그래서 미니PC가 Cloudflare로 먼저 연결을 열어 두는 터널로, 포트를 하나도 열지 않고 연결함.",
     },
