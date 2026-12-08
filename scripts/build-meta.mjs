@@ -12,7 +12,7 @@ const SEOK = new Function("window", src + "; return window.SEOK;")({});
 
 const SITE = (SEOK.site && SEOK.site.url) || "https://blog.seoklabs.com";
 const TITLE = (SEOK.site && SEOK.site.title) || "Seok Lab";
-const DESC = "연구하면서 개발하는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔 개발 기록.";
+const DESC = "바닥부터 배우는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔·홈서버 개발 기록.";
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

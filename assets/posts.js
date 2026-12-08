@@ -37,7 +37,7 @@ window.SEOK = {
     // 홈의 소개 카드와 글 끝 작가 카드가 같이 읽는 문구. 여기 한 곳만 고친다
     author: {
       name: "Seok",
-      bio: "안 되는 날이 더 많습니다. 그래도 숫자는 나온 그대로 적어 둡니다. 꾸미면 나중에 저도 못 믿거든요.",
+      bio: "연구하면서 일하는 사람",
     },
   },
 
@@ -85,9 +85,30 @@ window.SEOK = {
       name: "연구 · Paper",
       desc: "읽은 논문을 소화해서 남기는 리뷰. 수치, 논증 구조, 저자들이 그은 한계까지.",
     },
+    {
+      key: "homeserver",
+      mark: "Home Server",
+      hue: 265,
+      name: "Home Server",
+      desc: "집 미니PC를 서버로 만들고, 클라우드에 있던 앱 서버를 집으로 옮기는 기록.",
+    },
   ],
 
   posts: [
+    {
+      slug: "home-server-tunnel",
+      thumb: "assets/thumbs/home-server-tunnel.webp",
+      figure: "열린 포트 0개", // 그날의 숫자: 공유기·미니PC에 새로 연 포트 없음
+      cat: "homeserver",
+      tag: "네트워크",
+      date: "2026.12.08",
+      series: "homeserver",
+      order: 1,
+      related: ["laptop-to-server"],
+      title: "Home Server [1] — 포트포워딩 없이 집 서버 연결하기",
+      blurb:
+        "집 서버를 인터넷에 내놓는 기본 방법은 공유기 포트포워딩. 연 포트는 인터넷 전체에 열림. 그래서 미니PC가 Cloudflare로 먼저 연결을 열어 두는 터널로, 포트를 하나도 열지 않고 연결함.",
+    },
     {
       slug: "research-4",
       figure: "12.4 × f_JT %", // 그날의 숫자: 면내 변형은 얀-텔러 이온 비율에 정비례

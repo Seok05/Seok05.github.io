@@ -45,6 +45,7 @@ SHOTS = {
     "theil-sen": ("browser", "evalue-trend-zoom.webp", 0),
     "sold-day-attribution": ("browser", "evalue-results.webp", 0),
     "battery-soh-range": ("browser", "evalue-report-battery.webp", 0),
+    "home-server-tunnel": ("card", "home-server-tunnel-route.webp", 0),
 }
 
 

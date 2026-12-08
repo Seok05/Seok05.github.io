@@ -123,7 +123,7 @@ def render(p, cats, out_dir):
     draw_mark(d, M, M - 2, 30)
     f_name, f_tag = font("bold", 24), font("regular", 20)
     d.text((M + 42, M), "Seok Lab", font=f_name, fill=STRONG)
-    d.text((M + 42 + d.textlength("Seok Lab", font=f_name) + 16, M + 3), "연구하면서, 개발합니다", font=f_tag, fill=SUB)
+    d.text((M + 42 + d.textlength("Seok Lab", font=f_name) + 16, M + 3), "바닥부터 배우자", font=f_tag, fill=SUB)
     # 제목
     tag, bare = series_tag(p["title"])
     f_title, lines, clipped = fit_title(d, bare, TEXT_W)

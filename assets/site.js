@@ -346,7 +346,7 @@
     var footCat = !isIndex && current ? catOf(current.cat) : null;
     var footNote = footCat && footCat.note ? esc(footCat.note) : "";
     footWrap.innerHTML =
-      '<p class="foot-copy">© ' + new Date().getFullYear() + " Seok Lab · 연구하면서, 개발합니다</p>" +
+      '<p class="foot-copy">© ' + new Date().getFullYear() + " Seok Lab · 바닥부터 배우자</p>" +
       '<nav class="foot-nav" aria-label="바닥 메뉴">' +
       '<a href="' + root + '">글</a>' +
       '<a href="' + root + 'feed.xml">RSS</a>' +

@@ -3,10 +3,18 @@
   <channel>
     <title>Seok Lab</title>
     <link>https://blog.seoklabs.com/</link>
-    <description>연구하면서 개발하는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔 개발 기록.</description>
+    <description>바닥부터 배우는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔·홈서버 개발 기록.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 16 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://blog.seoklabs.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Home Server [1] — 포트포워딩 없이 집 서버 연결하기</title>
+      <link>https://blog.seoklabs.com/posts/home-server-tunnel.html</link>
+      <guid isPermaLink="true">https://blog.seoklabs.com/posts/home-server-tunnel.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Home Server</category>
+      <description>집 서버를 인터넷에 내놓는 기본 방법은 공유기 포트포워딩. 연 포트는 인터넷 전체에 열림. 그래서 미니PC가 Cloudflare로 먼저 연결을 열어 두는 터널로, 포트를 하나도 열지 않고 연결함.</description>
+    </item>
     <item>
       <title>연구 [4] — 팔면체 하나의 늘어남이 격자 전체의 변형이 되기까지</title>
       <link>https://blog.seoklabs.com/posts/research-4.html</link>
