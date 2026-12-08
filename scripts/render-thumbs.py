@@ -1,4 +1,4 @@
-"""화면 캡처 글(첫잔·EValue·배터리)의 카드 썸네일: 캡처를 기기 프레임에 넣어 한 캔버스 규칙으로.
+"""화면 캡처 글(첫잔)의 카드 썸네일: 캡처를 기기 프레임에 넣어 한 캔버스 규칙으로.
 직접 그린 그림(render-illustrations.py)과 같은 배경 토큰을 쓰고, 라이트·다크 두 벌을 만든다.
 2560×1600으로 그려 640×400 webp로 줄인다(모서리가 매끈하게).
 
@@ -39,12 +39,6 @@ SHOTS = {
     "cheotjan-two-fingerprints": ("phone", "bars.webp", 0),
     "cheotjan-apk-103mb": ("card", "bottle-art-trio.webp", 0),
     "cheotjan-fingerprint": ("card", "icon-old-new.webp", 0),
-    "price-band": ("browser", "evalue-price-band.webp", 0),
-    "cohort-fallback": ("browser", "evalue-cohort.webp", 0),
-    "graph-first": ("browser", "evalue-trend.webp", 0),
-    "theil-sen": ("browser", "evalue-trend-zoom.webp", 0),
-    "sold-day-attribution": ("browser", "evalue-results.webp", 0),
-    "battery-soh-range": ("browser", "evalue-report-battery.webp", 0),
 }
 
 

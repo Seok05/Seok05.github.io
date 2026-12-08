@@ -52,24 +52,6 @@ window.SEOK = {
       desc: "위스키 기록 앱 첫잔을 만드는 동안 쓴 일지. 그날 정한 것과 아직 모르는 것.",
     },
     {
-      key: "evalue",
-      art: { type: "web", icon: "assets/covers/evalue-appicon.svg", shot: "assets/covers/evalue-landing.webp" },
-      mark: "EValue",
-      hue: 165,
-      name: "사업 · EValue",
-      note: "글의 예시 수치는 설명용이며 실제 시세가 아닙니다.", // 이 분류의 글 바닥글에만 붙는다
-      desc: "지금 만들고 있는 서비스 EValue(중고 전기차 매물을 매일 지켜보며 값을 견주는 도구)를 만들며 부딪힌 문제와 결정의 기록.",
-    },
-    {
-      key: "battery",
-      art: { type: "image", src: "assets/covers/battery-cells.webp", width: "68%" },
-      mark: "배터리",
-      hue: 350,
-      name: "연구 · 배터리",
-      note: "글의 예시 수치는 설명용이며 실제 시세가 아닙니다.", // 이 분류의 글 바닥글에만 붙는다
-      desc: "전기차의 심장인 배터리를 실험실과 데이터 양쪽에서 들여다본 기록.",
-    },
-    {
       key: "dft",
       art: { type: "image", src: "assets/covers/dft-namno2.webp", width: "64%" },
       mark: "DFT",
@@ -98,8 +80,7 @@ window.SEOK = {
      cats  : 이 주제에 드는 분류 key들. 글 수는 여기서 자동으로 센다
      start : "처음부터 읽기"가 여는 글
      cover : 카드 그림(썸네일 경로. 다크 벌은 assets/thumbs/dark/에서 자동으로)
-     예전 주소 ?cat=dft 같은 분류 key는 그 분류가 든 주제로 바뀐다.
-     EValue(evalue·battery)는 끝난 프로젝트라 주제에서 뺐다(2026-12-08). 글은 '전체'에만 나온다 */
+     예전 주소 ?cat=dft 같은 분류 key는 그 분류가 든 주제로 바뀐다. */
   groups: [
     {
       key: "research",
@@ -137,7 +118,6 @@ window.SEOK = {
       date: "2026.12.08",
       series: "homeserver",
       order: 1,
-      related: ["laptop-to-server"],
       title: "홈서버 [1] — 포트포워딩 없이 집 서버 연결하기",
       blurb:
         "집 서버를 인터넷에 내놓는 기본 방법은 공유기 포트포워딩. 연 포트는 인터넷 전체에 열림. 그래서 미니PC가 Cloudflare로 먼저 연결을 열어 두는 터널로, 포트를 하나도 열지 않고 연결함.",
@@ -373,7 +353,6 @@ window.SEOK = {
       date: "2026.09.18",
       series: "cheotjan",
       order: 8,
-      related: ["price-band"],
       title: "첫잔 [8] — 앱에 숫자를 적지 않기로 했다",
       blurb:
         "\"전체 629병 훑어보기\"라고 적었더니 그 문장이 우리 데이터의 한계를 드러내고 있었습니다. 결과 개수, 시드 총수, 산지 지도의 병 수까지 전부 지웠습니다. 세는 건 정렬에만 씁니다.",
@@ -446,7 +425,6 @@ window.SEOK = {
       date: "2026.08.28",
       series: "cheotjan",
       order: 2,
-      related: ["price-band"],
       title: "첫잔 [2] — robots.txt를 안 보고 GS샵을 주력으로 썼다",
       blurb:
         "브랜드별 국내 위스키 소매가를 주는 무료·합법 피드는 없습니다. 단일 가격을 포기하고 밴드로 바꾸자 수확률이 세 배가 됐고, 그 과정에서 넘지 말아야 할 선을 두 번 밟을 뻔했습니다.",
@@ -459,7 +437,6 @@ window.SEOK = {
       date: "2026.08.27",
       series: "cheotjan",
       order: 1,
-      related: ["price-band"],
       title: "첫잔 [1] — 60점은 \"무난\"이 아니었다",
       blurb:
         "위스키 기록 앱 첫잔의 첫날. 기획서에 적어 둔 \"60 무난 · 80 훌륭\"은 별 세 개를 100으로 환산한 숫자였습니다. Whiskybase의 실제 구간을 읽고 라벨을 형용사에서 행동으로 바꿨습니다.",
@@ -549,76 +526,6 @@ window.SEOK = {
       title: "DFT 이론 [1] — 슈뢰딩거 방정식을 \"못 풀어서\" 만들어진 도구",
       blurb:
         "원자 배치를 넣으면 에너지가 나오는 계산기. 왜 정면돌파가 불가능한 문제였는지, 밀도 하나로 어떻게 우회했는지, 입력 파일들이 이론의 어느 부품인지까지. 사전 지식 없이 읽히게 정리한 노트.",
-    },
-    {
-      slug: "battery-soh-range",
-      figure: "96.0~98.2%", // 그날의 숫자: 점 대신 범위로 바꾼 배터리 건강 출력
-      thumb: "assets/thumbs/battery-soh-range.webp",
-      cat: "battery",
-      date: "2026.08.18",
-      title: "배터리 건강, 왜 숫자 하나로 말하면 안 될까",
-      blurb:
-        "중고 전기차에서 제일 궁금한 건 결국 배터리인데, 열화는 두 갈래로 오고 그중 절반은 기록에 안 남습니다. 실측을 모아 곡선을 맞춰 보고 알게 된 것들.",
-    },
-    {
-      slug: "graph-first",
-      figure: "관측 18일치", // 그날의 숫자: 추세 화면을 만들 때의 관측 일수
-      thumb: "assets/thumbs/graph-first.webp",
-      cat: "evalue",
-      date: "2026.08.18",
-      title: "데이터가 얕아도 그래프는 그린다 — 표현과 해석을 갈랐다",
-      blurb:
-        "\"데이터를 모으는 중입니다\"라는 문장은 사용자에게 빈 화면과 같습니다. 그림은 하루치여도 그리고, 추세를 말하는 문장만 표본이 감당할 때 붙이기로 했습니다.",
-    },
-    {
-      slug: "theil-sen",
-      figure: "이상치 29.3%", // 그날의 숫자: Theil–Sen이 견디는 오염 비율(최소제곱법은 0%)
-      thumb: "assets/thumbs/theil-sen.webp",
-      cat: "evalue",
-      date: "2026.08.18",
-      title: "하루가 튀어도 흔들리지 않는 추세선 — Theil–Sen 회귀",
-      blurb:
-        "최소제곱법은 단 하루의 이상치에 기울기를 내줍니다. 모든 점쌍의 기울기 중앙값을 쓰는 방법을 배우고, 왜 이게 우리 데이터에 맞는지 테스트로 확인했습니다.",
-    },
-    {
-      slug: "price-band",
-      figure: "25~75번째", // 그날의 숫자: 단일 값 대신 사분위 구간(25·75번째)
-      thumb: "assets/thumbs/price-band.webp",
-      cat: "evalue",
-      date: "2026.08.18",
-      title: "\"적정가\"라는 단어를 버렸다",
-      blurb:
-        "숫자 하나를 내놓으면 사용자는 그것을 측정값으로 읽습니다. 우리는 감정평가사가 아니어서, 단일 값을 사분위 구간으로 바꾸고 라벨을 데이터가 보증하는 범위까지만 줄였습니다.",
-    },
-    {
-      slug: "cohort-fallback",
-      figure: "매물 3대", // 그날의 숫자: 갓 나온 차종의 같은 조건 매물 수
-      thumb: "assets/thumbs/cohort-fallback.webp",
-      cat: "evalue",
-      date: "2026.08.18",
-      title: "표본이 부족할 때 무엇을 먼저 포기할까 — 폴백 사다리",
-      blurb:
-        "같은 조건 매물이 3대뿐인 코호트에서 회귀는 의미가 없습니다. 정밀도를 단계적으로 포기하면서 그 사실을 화면에 드러내는 5단 구조를 만들었습니다.",
-    },
-    {
-      slug: "sold-day-attribution",
-      figure: "중앙 귀속 0.5일", // 그날의 숫자: 매일 수집됐을 때 중앙 귀속이 내는 차이
-      thumb: "assets/thumbs/sold-day-attribution.webp",
-      cat: "evalue",
-      date: "2026.08.18",
-      title: "수집이 하루 빠지면 통계가 거짓말을 한다 — 소진일 귀속",
-      blurb:
-        "매물이 사라진 걸 발견한 날은 팔린 날이 아닙니다. 관측 공백을 어느 날로 귀속하느냐가 \"평균 며칠 만에 팔리는가\"를 한쪽으로 계속 밀어냅니다.",
-    },
-    {
-      slug: "laptop-to-server",
-      figure: "24시간", // 그날의 숫자: 노트북을 24시간 서버로
-      thumb: "assets/thumbs/laptop-to-server.webp",
-      cat: "evalue",
-      date: "2026.08.18",
-      title: "노트북을 24시간 서버로 만들어 본 기록",
-      blurb:
-        "임시 터널의 주소는 매번 바뀌고, 회사 계정은 관리자 정책에 막히고, 홈 디렉터리는 root 소유였습니다. 고정 주소 하나를 얻기까지의 삽질과, 결국 배운 한 가지.",
     },
   ],
 };

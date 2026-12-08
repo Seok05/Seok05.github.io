@@ -3,7 +3,7 @@
   <channel>
     <title>Seok Lab</title>
     <link>https://blog.seoklabs.com/</link>
-    <description>바닥부터 배우는 Seok의 블로그. 배터리 재료의 DFT 계산과 EValue·첫잔·홈서버 개발 기록.</description>
+    <description>바닥부터 배우는 Seok의 블로그. 배터리 재료의 DFT 계산, 위스키 기록 앱 첫잔, 집 미니PC 서버를 만든 기록.</description>
     <language>ko</language>
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://blog.seoklabs.com/feed.xml" rel="self" type="application/rss+xml"/>
@@ -270,62 +270,6 @@
       <pubDate>Sun, 23 Aug 2026 00:00:00 GMT</pubDate>
       <category>연구 · DFT</category>
       <description>원자 배치를 넣으면 에너지가 나오는 계산기. 왜 정면돌파가 불가능한 문제였는지, 밀도 하나로 어떻게 우회했는지, 입력 파일들이 이론의 어느 부품인지까지. 사전 지식 없이 읽히게 정리한 노트.</description>
-    </item>
-    <item>
-      <title>배터리 건강, 왜 숫자 하나로 말하면 안 될까</title>
-      <link>https://blog.seoklabs.com/posts/battery-soh-range</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/battery-soh-range</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>연구 · 배터리</category>
-      <description>중고 전기차에서 제일 궁금한 건 결국 배터리인데, 열화는 두 갈래로 오고 그중 절반은 기록에 안 남습니다. 실측을 모아 곡선을 맞춰 보고 알게 된 것들.</description>
-    </item>
-    <item>
-      <title>데이터가 얕아도 그래프는 그린다 — 표현과 해석을 갈랐다</title>
-      <link>https://blog.seoklabs.com/posts/graph-first</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/graph-first</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>사업 · EValue</category>
-      <description>&quot;데이터를 모으는 중입니다&quot;라는 문장은 사용자에게 빈 화면과 같습니다. 그림은 하루치여도 그리고, 추세를 말하는 문장만 표본이 감당할 때 붙이기로 했습니다.</description>
-    </item>
-    <item>
-      <title>하루가 튀어도 흔들리지 않는 추세선 — Theil–Sen 회귀</title>
-      <link>https://blog.seoklabs.com/posts/theil-sen</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/theil-sen</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>사업 · EValue</category>
-      <description>최소제곱법은 단 하루의 이상치에 기울기를 내줍니다. 모든 점쌍의 기울기 중앙값을 쓰는 방법을 배우고, 왜 이게 우리 데이터에 맞는지 테스트로 확인했습니다.</description>
-    </item>
-    <item>
-      <title>&quot;적정가&quot;라는 단어를 버렸다</title>
-      <link>https://blog.seoklabs.com/posts/price-band</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/price-band</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>사업 · EValue</category>
-      <description>숫자 하나를 내놓으면 사용자는 그것을 측정값으로 읽습니다. 우리는 감정평가사가 아니어서, 단일 값을 사분위 구간으로 바꾸고 라벨을 데이터가 보증하는 범위까지만 줄였습니다.</description>
-    </item>
-    <item>
-      <title>표본이 부족할 때 무엇을 먼저 포기할까 — 폴백 사다리</title>
-      <link>https://blog.seoklabs.com/posts/cohort-fallback</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/cohort-fallback</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>사업 · EValue</category>
-      <description>같은 조건 매물이 3대뿐인 코호트에서 회귀는 의미가 없습니다. 정밀도를 단계적으로 포기하면서 그 사실을 화면에 드러내는 5단 구조를 만들었습니다.</description>
-    </item>
-    <item>
-      <title>수집이 하루 빠지면 통계가 거짓말을 한다 — 소진일 귀속</title>
-      <link>https://blog.seoklabs.com/posts/sold-day-attribution</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/sold-day-attribution</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>사업 · EValue</category>
-      <description>매물이 사라진 걸 발견한 날은 팔린 날이 아닙니다. 관측 공백을 어느 날로 귀속하느냐가 &quot;평균 며칠 만에 팔리는가&quot;를 한쪽으로 계속 밀어냅니다.</description>
-    </item>
-    <item>
-      <title>노트북을 24시간 서버로 만들어 본 기록</title>
-      <link>https://blog.seoklabs.com/posts/laptop-to-server</link>
-      <guid isPermaLink="true">https://blog.seoklabs.com/posts/laptop-to-server</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <category>사업 · EValue</category>
-      <description>임시 터널의 주소는 매번 바뀌고, 회사 계정은 관리자 정책에 막히고, 홈 디렉터리는 root 소유였습니다. 고정 주소 하나를 얻기까지의 삽질과, 결국 배운 한 가지.</description>
     </item>
   </channel>
 </rss>

@@ -329,35 +329,6 @@ def dft_practice_6():
     save(fig, "dft-practice-6")
 
 
-# ── EValue: 노트북을 24시간 서버로 — 노트북, 터널, 고정 주소 ─────
-def laptop_to_server():
-    fig, ax = canvas()
-    # 노트북: 화면 + 받침
-    ax.add_patch(Polygon([(180, 300), (560, 300), (560, 560), (180, 560)], closed=True, color=mix(INK, 0.15), zorder=3))
-    ax.add_patch(Polygon([(196, 316), (544, 316), (544, 544), (196, 544)], closed=True, color="#0f1114", zorder=4))
-    for k in range(6):  # 화면 안 로그 줄
-        ax.plot([216, 216 + 200 - k * 22], [520 - k * 30, 520 - k * 30], color=mix("#7ee787", 0.1), lw=5, solid_capstyle="round", zorder=5, alpha=0.9 if k < 5 else 0.5)
-    ax.add_patch(Polygon([(120, 300), (620, 300), (600, 270), (140, 270)], closed=True, color=mix(INK, 0.3), zorder=3))
-    # 터널: 점선 곡선
-    t = np.linspace(0, 1, 60)
-    xs = 620 + t * 340
-    ys = 420 + 120 * np.sin(t * np.pi)
-    ax.plot(xs, ys, color=INDIGO, lw=6, ls=(0, (2, 3)), zorder=5, solid_capstyle="round")
-    ax.add_patch(FancyArrowPatch((940, 430), (985, 420), arrowstyle="simple,head_length=22,head_width=26,tail_width=8", color=INDIGO, zorder=6, lw=0))
-    # 구름 = 고정 주소
-    for (cx, cy, r) in ((1090, 420, 95), (1160, 470, 75), (1010, 470, 70), (1150, 380, 60)):
-        ax.add_patch(Circle((cx, cy), r, color=HILITE, zorder=7, lw=0))
-        ax.add_patch(Circle((cx, cy), r, fill=False, ec=mix(INDIGO, 0.6), lw=2, zorder=7.5))
-    ax.add_patch(Polygon([(1010, 400), (1160, 400), (1160, 470), (1010, 470)], closed=True, color=HILITE, zorder=7, lw=0))
-    # 구름 안 자물쇠(고정)
-    ax.add_patch(Polygon([(1060, 400), (1120, 400), (1120, 445), (1060, 445)], closed=True, color=INDIGO, zorder=8, lw=0))
-    ax.add_patch(Circle((1090, 452), 16, fill=False, ec=INDIGO, lw=6, zorder=8))
-    # 달 = 24시간
-    ax.add_patch(Circle((1150, 690), 46, color=mix(WARM, 0.35), zorder=3, lw=0))
-    ax.add_patch(Circle((1170, 705), 40, color=BG, zorder=3.5, lw=0))
-    save(fig, "laptop-to-server")
-
-
 # ── 실습 [7] 스핀을 뒤집자: 원래 구조는 엇갈림(AFM), Na 뺀 구조는 나란히(FM) ──
 def dft_practice_7():
     fig, ax = canvas()
@@ -720,7 +691,7 @@ def home_server_tunnel():
 
 
 ALL = [dft_explained, first_dft_run, dft_theory_2, dft_practice_2, dft_theory_3, dft_practice_3, paper_1,
-       dft_practice_4, dft_practice_5, dft_practice_6, laptop_to_server, dft_practice_7, dft_practice_8,
+       dft_practice_4, dft_practice_5, dft_practice_6, dft_practice_7, dft_practice_8,
        dft_practice_9, dft_practice_10, dft_practice_11, dft_practice_12, research_1, research_2, research_3, research_4, dft_practice_13, home_server_tunnel]
 
 if __name__ == "__main__":

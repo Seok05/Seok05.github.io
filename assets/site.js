@@ -367,7 +367,7 @@
   /* ── 푸터 통일 ──────────────────────────────────────────── */
   var footWrap = document.querySelector(".site-footer .wrap");
   if (footWrap) {
-    // 분류에 붙은 주의 문구(예: EValue의 "실제 시세가 아닙니다")는 그 분류의 글 아래에만
+    // 분류에 붙은 주의 문구(posts.js cats의 note)는 그 분류의 글 아래에만
     var footCat = !isIndex && current ? catOf(current.cat) : null;
     var footNote = footCat && footCat.note ? esc(footCat.note) : "";
     footWrap.innerHTML =
@@ -410,7 +410,7 @@
      탭은 목록 안의 글만 거른다. 히어로·카드·탭 자리·줄 모양·순서(최신순)는 어느 탭에서도 같고,
      페이지를 다시 불러오지 않는다. 주소의 ?cat=만 바꿔 두어서 새로고침·공유·뒤로 가기에도 그대로다 */
   // 목록 한 줄: 왼쪽에 메타·제목·요약, 오른쪽에 썸네일.
-  // 메타는 "시리즈 번호 · 날짜" 둘뿐(꼬리표 tag는 데이터에만 남긴다). 시리즈가 아니면 "EValue · 날짜".
+  // 메타는 "시리즈 번호 · 날짜" 둘뿐(꼬리표 tag는 데이터에만 남긴다). 시리즈가 아니면 "분류 · 날짜".
   function row(p) {
     var c = catOf(p.cat);
     var st = seriesTag(p);

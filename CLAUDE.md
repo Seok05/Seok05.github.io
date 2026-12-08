@@ -12,23 +12,19 @@
   쓰지 않는다) + 글 메타데이터(최신 글이 배열 맨 위).
 - `assets/covers/` — 카테고리 표지 그림(분류 페이지가 없어진 뒤로는 자기 썸네일이 없는 글의 대체 썸네일로만 쓴다). 첫잔은 앱 아이콘(`cheotjan/assets/images/icon.png` 256px)
   + 홈 화면 캡처(`docs/09-제품소개서/첫잔-제품소개서-v1.4.html`에 박힌 `shot:home`을 뽑아 720px webp).
-  화면이 크게 바뀌면 캡처를 다시 뽑는다. EValue는 앱 아이콘(`EValue/docs/brand/evalue-appicon.svg`) +
-  랜딩 캡처(`npm --prefix ~/Desktop/EValue run dev -- --port 3011` 띄운 뒤 헤드리스 크롬으로
-  1440×900@2x 찍고 위 1560px만 잘라 1200px webp; 왼쪽 아래 Next 개발 표시가 안 들어가게 자른다).
-  배터리는 `scripts/render-battery.py`(원통 셀 셋), Paper는 `scripts/render-paper.py`(논문 두 장)로 그린 webp.
+  화면이 크게 바뀌면 캡처를 다시 뽑는다. Paper는 `scripts/render-paper.py`(논문 두 장)로 그린 webp.
   DFT는 첫 계산 구조였던 O3형 NaMnO₂를 `scripts/render-namno2.py`(numpy+matplotlib, VESTA 기본색)로
   그린 `dft-namno2.webp`. VESTA에서 직접 내보낸 PNG가 생기면 같은 이름으로 바꿔 끼우면 된다.
   site.js의 `ART`(인라인 SVG 배터리·격자·문서)는 그림 파일이 없을 때의 예비다.
 - `assets/thumbs/<slug>.webp`(640×400, 16:10 카드 썸네일, 라이트)와 `assets/thumbs/dark/<slug>.webp`(다크 벌),
-  `assets/shots/*.webp`(글 안의 실제 화면 캡처: 폰 480px · 브라우저 1200px · 카드 960px 폭). 썸네일 33장은 한 배경 토큰
+  `assets/shots/*.webp`(글 안의 실제 화면 캡처: 폰 480px · 브라우저 1200px · 카드 960px 폭). 썸네일은 한 배경 토큰
   (`--thumb-bg` 라이트 #eaeef3 · 다크 #1a1f27) 위에 스크립트로 만든다(DESIGN.md §3, PLAN.md 4.5). 손으로 고치지 않는다.
-  - 직접 그린 그림(DFT·Paper·노트북 서버 16장): `python3 scripts/render-illustrations.py assets/thumbs assets/illus`가
+  - 직접 그린 그림(DFT·Paper·홈서버): `python3 scripts/render-illustrations.py assets/thumbs assets/illus`가
     두 벌을 낸다(`--theme=light|dark`로 한 벌만, 함수 이름을 뒤에 주면 그 그림만). 새 DFT 글이 생기면 함수 하나를 더해
     ALL 목록에 넣는다. 글 안 그림(`assets/illus`, 1280×800)도 두 벌(`illus/dark/`)이고 site.js가 테마에 맞춰 바꿔 끼운다.
-  - 화면 캡처(첫잔 11 · EValue 5 · 배터리 1): `python3 scripts/render-thumbs.py assets/shots assets/thumbs`가
-    `assets/shots`의 캡처를 폰(가운데 46%)·브라우저(오른쪽 아래 80%)·카드(가운데 80%) 프레임에 넣어 두 벌을 낸다.
-    새 글은 스크립트의 SHOTS 표에 한 줄(종류·캡처 파일·시작 높이) 추가. EValue 캡처는 개발 서버(3011)를 헤드리스
-    크롬으로 1200px 폭으로 찍고, 첫잔은 제품소개서 v1.4의 캡처와 `/settings`·`/first-steps` 캡처(480px 폭)를 쓴다.
+  - 화면 캡처(첫잔 11): `python3 scripts/render-thumbs.py assets/shots assets/thumbs`가
+    `assets/shots`의 캡처를 폰(가운데 62%)·브라우저(오른쪽 아래 80%)·카드(가운데 80%) 프레임에 넣어 두 벌을 낸다.
+    새 글은 스크립트의 SHOTS 표에 한 줄(종류·캡처 파일·시작 높이) 추가. 첫잔은 제품소개서 v1.4의 캡처와 `/settings`·`/first-steps` 캡처(480px 폭)를 쓴다.
   - 검사: `python3 scripts/check-thumbs.py`(크기·두 벌·(8,8) 배경 픽셀, 어긋나면 종료 코드 1),
     `python3 scripts/contact-sheet.py assets/thumbs /tmp/sheet`(6열 콘택트 시트 라이트·다크 한 장씩).
   - site.js는 지금 테마의 벌을 넣고 토글·OS 설정 변화에 바꿔 끼운다. 다크 파일이 없으면 라이트로 되돌아간다.
@@ -39,7 +35,7 @@
     + 오른쪽 분류 탭(전체·카테고리별, 글 수) → 글 목록(전체, 최신순). 홈이 곧 전체 글 목록이다.
     1000px 미만에서는 카드가 목록 위로 올라가 가로형이 된다. 이름·소개 문구는 posts.js `site.author` 한 곳에서
     읽는다(홈 카드와 글 끝 작가 카드가 같이 쓴다). 카드 아래 "처음이라면"은 글이 2편 이상인 갈래의 1편을 자동으로 뽑는다.
-    목록은 처음 12편만 보이고 "더 보기"로 펼친다. 분류에 `note`가 있으면(EValue·배터리) 그 분류 글의 바닥글에만 붙는다.
+    목록은 처음 12편만 보이고 "더 보기"로 펼친다. 분류에 `note`가 있으면 그 분류 글의 바닥글에만 붙는다.
     **탭은 목록의 줄을 숨기고 보일 뿐, 틀은 절대 바꾸지 않는다**(사용자 결정 2026-09-30, DESIGN.md 원칙 6):
     소개·탭 자리·줄 모양·정렬이 어느 탭에서나 같고, 페이지를 다시 불러오지 않고 주소만 `?cat=<key>`로 바꾼다.
     따로 된 "전체 글"(달별) 화면과 분류 페이지(표지·설명·읽는 순서·갈래 탭)는 이 결정으로 없앴다.
@@ -126,7 +122,7 @@
 
 - 홈은 위에서부터 히어로(프로필 + "바닥부터 배우자" + 소개 한 문단) → 주제 카드 → 모든 글(왼쪽 세로 탭, 폰은 가로 알약 탭).
 - 주제·탭은 `posts.js`의 `groups`가 정한다: 연구(dft·paper) · 첫잔 · 홈서버. 예전 주소 `?cat=dft` 등은 그 주제로 바뀐다.
-- EValue는 끝난 프로젝트라 주제·탭에서 뺐다. 글(evalue·battery)은 지우지 않았고 '전체'에만 나온다.
+- EValue는 끝난 프로젝트라 글 7편(evalue 6 · battery 1)과 그 그림을 블로그에서 지웠다(사용자 결정 2026-12-08). GitHub의 EValue 저장소는 그대로 둔다.
 - "그날의 숫자"는 화면에 쓰지 않는다. "그날 나온 숫자를 그대로 적는다" 같은 문구도 쓰지 않는다(사용자가 싫어함). `posts.js`의 `figure` 값은 데이터와 공유 카드에만 남아 있다.
 - 소개 페이지는 `about.html`(주소 `/about`), 목차 없음. 머리글 메뉴는 소개 · GitHub.
 
